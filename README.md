@@ -60,7 +60,7 @@ python review_extras.py       # collapsed seeds per cell, collapse vs training w
                               # calendar-year cluster bootstrap, mechanism regression, seed dispersion
 python sharpe_zero_rf.py      # Sharpe ratio with a zero risk-free rate
 python robustness.py          # RAW, SCALED, SHAPED under kappa = 0, 4x steps, lr 1e-4, gamma 0.99
-                              # (4 seeds per cell, 4,176 agents, ~103 min on a GTX 1060)
+                              # (4 seeds per cell, 4,176 agents, ~105 min on a GTX 1060)
 python robustness_analyze.py  # tables in results_robustness/
 ```
 
@@ -71,6 +71,33 @@ with four seeds per cell; it does not affect the effect of momentum shaping on c
 
 `validate_replication.py` re-runs the original single-window setting with the new
 engine; it needs the checkpoint file produced by the notebook's Section 8.
+
+## Teaching notebook and independent reproduction (`teaching/`)
+
+`teaching/DQN_reward_shaping_skilltree.ipynb` is a bilingual (Traditional Chinese and
+English) tutorial built on the study's own data. It walks a skill tree from the data
+audit and the walk-forward split through state features, the trading environment, the
+seven rewards, batched DQN training, metrics, asset-year inference, and each result of
+the paper, explaining every step as principle, formulas, algorithm and program logic.
+
+It also re-derives every number in the manuscript. The trained agents' greedy test-year
+actions are stored in `expansion/results/agent_actions.npz` and
+`expansion/results_robustness/robustness_actions.npz` (written by
+`expansion/export_actions.py`); replaying them through the trading environment rebuilds
+every agent's portfolio and metrics without retraining, and the notebook then replays
+the analysis scripts' random streams in their original order. Each manuscript number is
+registered in `teaching/findings.csv`; the last two units print the reproduction report
+and the items that differ.
+
+```bash
+cd teaching
+python build_notebook.py --execute                              # about 5 minutes with a GPU
+python check_reproduction.py findings.csv repro_results.json    # the same comparison outside the notebook
+```
+
+The first cell clones this repository, installs missing packages at the versions in
+`requirements.txt`, and downloads the prices when they are absent, so the notebook also
+runs on Colab or Binder as it is.
 
 ### Implementation
 

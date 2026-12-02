@@ -1,0 +1,3881 @@
+[
+ {
+  "id": "D_n_etfs",
+  "location": "Sec. 4.1: six ETFs",
+  "kind": "count",
+  "reported": "6",
+  "computed": 6,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "A_n_etfs",
+  "location": "Abstract",
+  "kind": "count",
+  "reported": "6",
+  "computed": 6,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "D_first",
+  "location": "Sec. 4.1: window starts 2 January 2004",
+  "kind": "text",
+  "reported": "2004-01-02",
+  "computed": true,
+  "status": "reproduced_note",
+  "detail": "0050.TW starts 2009-01-02 (Yahoo), not stated in the manuscript"
+ },
+ {
+  "id": "D_last",
+  "location": "Sec. 4.1: window ends 22 June 2026",
+  "kind": "text",
+  "reported": "2026-06-22",
+  "computed": true,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "D_gld_first",
+  "location": "Sec. 4.1: GLD from 18 November 2004",
+  "kind": "text",
+  "reported": "2004-11-18",
+  "computed": true,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "D_split_date",
+  "location": "Sec. 4.1: 0050.TW split adjustment applied only from 2 January 2014",
+  "kind": "text",
+  "reported": "2014-01-02",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "largest absolute 0050.TW return in the raw file"
+ },
+ {
+  "id": "D_price_before",
+  "location": "Sec. 4.1: price falls from 37.19 ...",
+  "kind": "value",
+  "reported": "37.19",
+  "computed": "37.19",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "D_price_after",
+  "location": "Sec. 4.1: ... to 9.27",
+  "kind": "value",
+  "reported": "9.27",
+  "computed": "9.27",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "D_volume_x4",
+  "location": "Sec. 4.1: volume rises roughly fourfold",
+  "kind": "text",
+  "reported": "volume ratio between 3 and 5",
+  "computed": true,
+  "status": "reproduced_note",
+  "detail": "design inferred: ratio depends on the window -- 5d mean 4.9, 20d mean 7.0, 60d mean 6.0, 250d mean 3.9"
+ },
+ {
+  "id": "D_2009_moves",
+  "location": "Sec. 4.1: 2009 contains eleven daily moves beyond +-7%",
+  "kind": "count",
+  "reported": "11",
+  "computed": 13,
+  "status": "differs",
+  "detail": ""
+ },
+ {
+  "id": "D_0050_days",
+  "location": "Sec. 4.1: 0050.TW from 2014 has 3,035 trading days",
+  "kind": "count",
+  "reported": "3035",
+  "computed": 3035,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "D_0050_clean",
+  "location": "Sec. 4.1: after 2014-01-02 no daily move breaches the price limit",
+  "kind": "text",
+  "reported": "max |ret| <= 0.07",
+  "computed": false,
+  "status": "differs",
+  "detail": "2014-10-24 +7.14%"
+ },
+ {
+  "id": "D_others_clean",
+  "location": "Sec. 4.1: other five series: no duplicates, gaps > 5 days or non-positive prices",
+  "kind": "text",
+  "reported": "dup=0, max gap<=5, nonpos=0",
+  "computed": true,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "D_oct2008",
+  "location": "Sec. 4.1: their largest daily moves fall in October 2008",
+  "kind": "text",
+  "reported": "all five in 2008-10",
+  "computed": false,
+  "status": "differs",
+  "detail": "SPY 2008-10, EWA 2008-10, EZA 2008-10, EWJ 2008-10, GLD 2008-09"
+ },
+ {
+  "id": "W_n",
+  "location": "Sec. 4.2: 87 asset-years",
+  "kind": "count",
+  "reported": "87",
+  "computed": 87,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "A_n_assetyears",
+  "location": "Abstract",
+  "kind": "count",
+  "reported": "87",
+  "computed": 87,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "W_train_len",
+  "location": "Sec. 4.2: training window 1,200 trading days",
+  "kind": "count",
+  "reported": "1200",
+  "computed": 1200,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "I_train_days",
+  "location": "Sec. 1: 1,200 trading days used for training",
+  "kind": "count",
+  "reported": "1200",
+  "computed": 1200,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "W_warmup",
+  "location": "Sec. 4.2: test series prefixed by last 30 training days",
+  "kind": "count",
+  "reported": "30",
+  "computed": 30,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "W_days_min",
+  "location": "Sec. 4.2: 239 test days (min)",
+  "kind": "count",
+  "reported": "239",
+  "computed": 239,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "W_days_max",
+  "location": "Sec. 4.2: 253 test days (max)",
+  "kind": "count",
+  "reported": "253",
+  "computed": 253,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "W_years",
+  "location": "Sec. 4.2: test years 2010-2025 (five ETFs), 2019-2025 (0050.TW)",
+  "kind": "text",
+  "reported": "as stated",
+  "computed": true,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "A_period",
+  "location": "Abstract: out-of-sample asset-years 2010-2025",
+  "kind": "text",
+  "reported": "2010-2025",
+  "computed": true,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "W_no_overlap",
+  "location": "Sec. 4.2: training and test windows never overlap",
+  "kind": "text",
+  "reported": "train_end < test_start",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "the 30 warm-up days do overlap the training window by design; they are not traded"
+ },
+ {
+  "id": "W_no_lookahead",
+  "location": "Sec. 4.2: indicator inputs at day t use prices up to t only",
+  "kind": "text",
+  "reported": "features unchanged when later prices are altered",
+  "computed": true,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "M_state_dim",
+  "location": "Sec. 3.1: state in R^10",
+  "kind": "count",
+  "reported": "10",
+  "computed": 10,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Q_env_exact",
+  "location": "Sec. 4.4: states, values and termination flags agree exactly; rewards within 1e-12",
+  "kind": "text",
+  "reported": "max diffs 0 / 0 / 0 / <=1e-12",
+  "computed": true,
+  "status": "reproduced_note",
+  "detail": "validated for RAW, SHAPED and DSR only; the original environment has no SCALED, MOM, DD or PBRS reward. Differences are exactly 0 for the CPU environment used in training"
+ },
+ {
+  "id": "M_kappa",
+  "location": "Sec. 3.1: kappa = 0.001",
+  "kind": "value",
+  "reported": "0.001",
+  "computed": "0.001",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "M_start_day",
+  "location": "Sec. 3.1: episode starts on the 31st day (first 30 for indicators)",
+  "kind": "count",
+  "reported": "30",
+  "computed": 30,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "M_bonus_future",
+  "location": "Sec. 3.2: bonus uses M10(t+1), state uses information up to t",
+  "kind": "text",
+  "reported": "reward uses F[t+1], state uses F[t]",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "gap with M10(t+1) 0.0e+00, with M10(t) 4.73"
+ },
+ {
+  "id": "A_n_rewards",
+  "location": "Abstract",
+  "kind": "count",
+  "reported": "7",
+  "computed": 7,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "M_dsr_eta",
+  "location": "Sec. 3.2: eta = 0.01",
+  "kind": "value",
+  "reported": "0.01",
+  "computed": "0.01",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "M_k_median",
+  "location": "Sec. 3.2: median ratio SHAPED/RAW 4.32",
+  "kind": "value",
+  "reported": "4.32",
+  "computed": "4.32",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "M_k_iqr_lo",
+  "location": "Sec. 3.2: IQR 3.81-5.03 (low)",
+  "kind": "value",
+  "reported": "3.81",
+  "computed": "3.81",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "M_k_iqr_hi",
+  "location": "Sec. 3.2: IQR 3.81-5.03 (high)",
+  "kind": "value",
+  "reported": "5.03",
+  "computed": "5.03",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "M_k",
+  "location": "Sec. 3.2: k = 4.3",
+  "kind": "value",
+  "reported": "4.3",
+  "computed": "4.3",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Q_hparams",
+  "location": "Sec. 4.3: network and training hyperparameters",
+  "kind": "text",
+  "reported": "engine.py matches Sec. 4.3",
+  "computed": true,
+  "status": "reproduced_note",
+  "detail": "epsilon floor: the code stops decaying once eps <= 0.01, ending at 0.00999, not exactly 0.01 as max(0.01, .) in Algorithm 1; immaterial"
+ },
+ {
+  "id": "Q_batched_equiv",
+  "location": "Sec. 4.4: one batched matmul serves all agents (separate parameters per agent)",
+  "kind": "text",
+  "reported": "batched forward == per-agent nn.Sequential",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "output gap 0.0e+00, gradient gap 8.9e-08 (float32)"
+ },
+ {
+  "id": "Q_cells",
+  "location": "Sec. 4.3: 87 x 7 = 609 cells",
+  "kind": "count",
+  "reported": "609",
+  "computed": 609,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Q_agents",
+  "location": "Sec. 4.3: 6,090 agents",
+  "kind": "count",
+  "reported": "6090",
+  "computed": 6090,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "A_agents",
+  "location": "Abstract",
+  "kind": "count",
+  "reported": "6090",
+  "computed": 6090,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Cn_agents",
+  "location": "Sec. 7: 6,090 agents",
+  "kind": "count",
+  "reported": "6090",
+  "computed": 6090,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "A_seeds",
+  "location": "Abstract: ten independent seeds per cell",
+  "kind": "count",
+  "reported": "10",
+  "computed": 10,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Q_batch_size",
+  "location": "Sec. 4.4: batches of 1,218 agents (two per cell)",
+  "kind": "count",
+  "reported": "1218",
+  "computed": 1218,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Q_batch_minutes",
+  "location": "Sec. 4.4: 25-35 minutes each",
+  "kind": "text",
+  "reported": "every batch in [25, 35] min",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "batches: 35.0, 29.4, 25.7, 25.4, 25.5 min"
+ },
+ {
+  "id": "Q_total_minutes",
+  "location": "Sec. 4.4: 141 minutes in total",
+  "kind": "count",
+  "reported": "141",
+  "computed": "141",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Q_peak_mib",
+  "location": "Sec. 4.4: peak GPU memory 1,831 MiB",
+  "kind": "count",
+  "reported": "1831",
+  "computed": 1831,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Q_rep_shaped_new",
+  "location": "Sec. 4.4: new implementation, shaped total return 9.78%",
+  "kind": "value",
+  "reported": "9.78",
+  "computed": "9.78",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Q_rep_shaped_new_sd",
+  "location": "Sec. 4.4: +- 3.40%",
+  "kind": "value",
+  "reported": "3.40",
+  "computed": "3.40",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Q_rep_shaped_orig",
+  "location": "Sec. 4.4: original code 10.64%",
+  "kind": "value",
+  "reported": "10.64",
+  "computed": "10.64",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Q_rep_shaped_orig_sd",
+  "location": "Sec. 4.4: +- 1.83%",
+  "kind": "value",
+  "reported": "1.83",
+  "computed": "1.83",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Q_rep_mwu_p",
+  "location": "Sec. 4.4: Mann-Whitney p = 0.54",
+  "kind": "value",
+  "reported": "0.54",
+  "computed": "0.54",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Q_rep_raw_new",
+  "location": "Sec. 4.4: 12 of 30 raw-return agents collapsed",
+  "kind": "count",
+  "reported": "12",
+  "computed": 12,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Q_rep_raw_orig",
+  "location": "Sec. 4.4: against 7 of 10",
+  "kind": "count",
+  "reported": "7",
+  "computed": 7,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Q_rep_fisher_p",
+  "location": "Sec. 4.4: Fisher exact p ~ 0.15",
+  "kind": "value",
+  "reported": "0.15",
+  "computed": "0.15",
+  "status": "reproduced_note",
+  "detail": "the manuscript prints p ~ 0.15"
+ },
+ {
+  "id": "I_rf",
+  "location": "Sec. 4.6: Sharpe ratio with 2% annual risk-free rate",
+  "kind": "value",
+  "reported": "0.02",
+  "computed": "0.02",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "B_rule",
+  "location": "Sec. 4.5: 50% momentum rule buys when M10(t) > 0, sells otherwise",
+  "kind": "text",
+  "reported": "as stated",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "rule as coded (M10(t) > 0 -> buy, else sell) reproduces benchmark_metrics.csv for all 87 asset-years"
+ },
+ {
+  "id": "M_exposure_half",
+  "location": "Sec. 3.1: exposure never exceeds about half of the portfolio",
+  "kind": "text",
+  "reported": "max asset share over all test replays <= 0.6",
+  "computed": false,
+  "status": "differs",
+  "detail": "largest share of the portfolio in the asset on any test day: 0.651"
+ },
+ {
+  "id": "T2_bh50",
+  "location": "Table 2, benchmarks, bh50",
+  "kind": "value",
+  "reported": "5.04",
+  "computed": "5.04",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_bh100",
+  "location": "Table 2, benchmarks, bh100",
+  "kind": "value",
+  "reported": "10.08",
+  "computed": "10.08",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_mom50",
+  "location": "Table 2, benchmarks, mom50",
+  "kind": "value",
+  "reported": "0.16",
+  "computed": "0.16",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_mom100",
+  "location": "Table 2, benchmarks, mom100",
+  "kind": "value",
+  "reported": "0.51",
+  "computed": "0.51",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_RAW_ret",
+  "location": "Table 2, RAW, ret",
+  "kind": "value",
+  "reported": "1.61",
+  "computed": "1.61",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_RAW_ret_lo",
+  "location": "Table 2, RAW, ret_lo",
+  "kind": "value",
+  "reported": "0.74",
+  "computed": "0.74",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_RAW_ret_hi",
+  "location": "Table 2, RAW, ret_hi",
+  "kind": "value",
+  "reported": "2.47",
+  "computed": "2.47",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_RAW_sh",
+  "location": "Table 2, RAW, sh",
+  "kind": "value",
+  "reported": "-0.25",
+  "computed": "-0.25",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_RAW_sh_lo",
+  "location": "Table 2, RAW, sh_lo",
+  "kind": "value",
+  "reported": "-0.42",
+  "computed": "-0.42",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_RAW_sh_hi",
+  "location": "Table 2, RAW, sh_hi",
+  "kind": "value",
+  "reported": "-0.09",
+  "computed": "-0.09",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_RAW_mdd",
+  "location": "Table 2, RAW, mdd",
+  "kind": "value",
+  "reported": "-4.85",
+  "computed": "-4.85",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_RAW_mdd_lo",
+  "location": "Table 2, RAW, mdd_lo",
+  "kind": "value",
+  "reported": "-5.82",
+  "computed": "-5.82",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_RAW_mdd_hi",
+  "location": "Table 2, RAW, mdd_hi",
+  "kind": "value",
+  "reported": "-4.02",
+  "computed": "-4.02",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_RAW_coll",
+  "location": "Table 2, RAW, coll",
+  "kind": "value",
+  "reported": "22.4",
+  "computed": "22.4",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_RAW_coll_lo",
+  "location": "Table 2, RAW, coll_lo",
+  "kind": "value",
+  "reported": "16.8",
+  "computed": "16.8",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_RAW_coll_hi",
+  "location": "Table 2, RAW, coll_hi",
+  "kind": "value",
+  "reported": "28.7",
+  "computed": "28.7",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_RAW_expo",
+  "location": "Table 2, RAW, expo",
+  "kind": "value",
+  "reported": "31.4",
+  "computed": "31.4",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_RAW_agree",
+  "location": "Table 2, RAW, agree",
+  "kind": "value",
+  "reported": "42.0",
+  "computed": "42.0",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_SHAPED_ret",
+  "location": "Table 2, SHAPED, ret",
+  "kind": "value",
+  "reported": "0.33",
+  "computed": "0.33",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_SHAPED_ret_lo",
+  "location": "Table 2, SHAPED, ret_lo",
+  "kind": "value",
+  "reported": "-0.89",
+  "computed": "-0.89",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_SHAPED_ret_hi",
+  "location": "Table 2, SHAPED, ret_hi",
+  "kind": "value",
+  "reported": "1.47",
+  "computed": "1.47",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_SHAPED_sh",
+  "location": "Table 2, SHAPED, sh",
+  "kind": "value",
+  "reported": "-0.32",
+  "computed": "-0.32",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_SHAPED_sh_lo",
+  "location": "Table 2, SHAPED, sh_lo",
+  "kind": "value",
+  "reported": "-0.50",
+  "computed": "-0.50",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_SHAPED_sh_hi",
+  "location": "Table 2, SHAPED, sh_hi",
+  "kind": "value",
+  "reported": "-0.14",
+  "computed": "-0.14",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_SHAPED_mdd",
+  "location": "Table 2, SHAPED, mdd",
+  "kind": "value",
+  "reported": "-6.17",
+  "computed": "-6.17",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_SHAPED_mdd_lo",
+  "location": "Table 2, SHAPED, mdd_lo",
+  "kind": "value",
+  "reported": "-6.94",
+  "computed": "-6.94",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_SHAPED_mdd_hi",
+  "location": "Table 2, SHAPED, mdd_hi",
+  "kind": "value",
+  "reported": "-5.45",
+  "computed": "-5.45",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_SHAPED_coll",
+  "location": "Table 2, SHAPED, coll",
+  "kind": "value",
+  "reported": "2.3",
+  "computed": "2.3",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_SHAPED_coll_lo",
+  "location": "Table 2, SHAPED, coll_lo",
+  "kind": "value",
+  "reported": "0.6",
+  "computed": "0.6",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_SHAPED_coll_hi",
+  "location": "Table 2, SHAPED, coll_hi",
+  "kind": "value",
+  "reported": "4.6",
+  "computed": "4.6",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_SHAPED_expo",
+  "location": "Table 2, SHAPED, expo",
+  "kind": "value",
+  "reported": "45.7",
+  "computed": "45.7",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_SHAPED_agree",
+  "location": "Table 2, SHAPED, agree",
+  "kind": "value",
+  "reported": "76.6",
+  "computed": "76.6",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_SCALED_ret",
+  "location": "Table 2, SCALED, ret",
+  "kind": "value",
+  "reported": "1.72",
+  "computed": "1.72",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_SCALED_ret_lo",
+  "location": "Table 2, SCALED, ret_lo",
+  "kind": "value",
+  "reported": "0.82",
+  "computed": "0.82",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_SCALED_ret_hi",
+  "location": "Table 2, SCALED, ret_hi",
+  "kind": "value",
+  "reported": "2.60",
+  "computed": "2.60",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_SCALED_sh",
+  "location": "Table 2, SCALED, sh",
+  "kind": "value",
+  "reported": "-0.26",
+  "computed": "-0.26",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_SCALED_sh_lo",
+  "location": "Table 2, SCALED, sh_lo",
+  "kind": "value",
+  "reported": "-0.44",
+  "computed": "-0.44",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_SCALED_sh_hi",
+  "location": "Table 2, SCALED, sh_hi",
+  "kind": "value",
+  "reported": "-0.08",
+  "computed": "-0.08",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_SCALED_mdd",
+  "location": "Table 2, SCALED, mdd",
+  "kind": "value",
+  "reported": "-4.88",
+  "computed": "-4.88",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_SCALED_mdd_lo",
+  "location": "Table 2, SCALED, mdd_lo",
+  "kind": "value",
+  "reported": "-5.86",
+  "computed": "-5.86",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_SCALED_mdd_hi",
+  "location": "Table 2, SCALED, mdd_hi",
+  "kind": "value",
+  "reported": "-3.95",
+  "computed": "-3.95",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_SCALED_coll",
+  "location": "Table 2, SCALED, coll",
+  "kind": "value",
+  "reported": "23.0",
+  "computed": "23.0",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_SCALED_coll_lo",
+  "location": "Table 2, SCALED, coll_lo",
+  "kind": "value",
+  "reported": "17.1",
+  "computed": "17.1",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_SCALED_coll_hi",
+  "location": "Table 2, SCALED, coll_hi",
+  "kind": "value",
+  "reported": "29.2",
+  "computed": "29.2",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_SCALED_expo",
+  "location": "Table 2, SCALED, expo",
+  "kind": "value",
+  "reported": "31.9",
+  "computed": "31.9",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_SCALED_agree",
+  "location": "Table 2, SCALED, agree",
+  "kind": "value",
+  "reported": "40.9",
+  "computed": "40.9",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_MOM_ret",
+  "location": "Table 2, MOM, ret",
+  "kind": "value",
+  "reported": "0.12",
+  "computed": "0.12",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_MOM_ret_lo",
+  "location": "Table 2, MOM, ret_lo",
+  "kind": "value",
+  "reported": "-1.10",
+  "computed": "-1.10",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_MOM_ret_hi",
+  "location": "Table 2, MOM, ret_hi",
+  "kind": "value",
+  "reported": "1.33",
+  "computed": "1.33",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_MOM_sh",
+  "location": "Table 2, MOM, sh",
+  "kind": "value",
+  "reported": "-0.36",
+  "computed": "-0.36",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_MOM_sh_lo",
+  "location": "Table 2, MOM, sh_lo",
+  "kind": "value",
+  "reported": "-0.55",
+  "computed": "-0.55",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_MOM_sh_hi",
+  "location": "Table 2, MOM, sh_hi",
+  "kind": "value",
+  "reported": "-0.17",
+  "computed": "-0.17",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_MOM_mdd",
+  "location": "Table 2, MOM, mdd",
+  "kind": "value",
+  "reported": "-6.30",
+  "computed": "-6.30",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_MOM_mdd_lo",
+  "location": "Table 2, MOM, mdd_lo",
+  "kind": "value",
+  "reported": "-7.14",
+  "computed": "-7.14",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_MOM_mdd_hi",
+  "location": "Table 2, MOM, mdd_hi",
+  "kind": "value",
+  "reported": "-5.53",
+  "computed": "-5.53",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_MOM_coll",
+  "location": "Table 2, MOM, coll",
+  "kind": "value",
+  "reported": "0.7",
+  "computed": "0.7",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_MOM_coll_lo",
+  "location": "Table 2, MOM, coll_lo",
+  "kind": "value",
+  "reported": "0.1",
+  "computed": "0.1",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_MOM_coll_hi",
+  "location": "Table 2, MOM, coll_hi",
+  "kind": "value",
+  "reported": "1.5",
+  "computed": "1.5",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_MOM_expo",
+  "location": "Table 2, MOM, expo",
+  "kind": "value",
+  "reported": "44.7",
+  "computed": "44.7",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_MOM_agree",
+  "location": "Table 2, MOM, agree",
+  "kind": "value",
+  "reported": "77.9",
+  "computed": "77.9",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_DD_ret",
+  "location": "Table 2, DD, ret",
+  "kind": "value",
+  "reported": "2.04",
+  "computed": "2.04",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_DD_ret_lo",
+  "location": "Table 2, DD, ret_lo",
+  "kind": "value",
+  "reported": "1.18",
+  "computed": "1.18",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_DD_ret_hi",
+  "location": "Table 2, DD, ret_hi",
+  "kind": "value",
+  "reported": "2.92",
+  "computed": "2.92",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_DD_sh",
+  "location": "Table 2, DD, sh",
+  "kind": "value",
+  "reported": "0.00",
+  "computed": "0.00",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_DD_sh_lo",
+  "location": "Table 2, DD, sh_lo",
+  "kind": "value",
+  "reported": "-0.12",
+  "computed": "-0.12",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_DD_sh_hi",
+  "location": "Table 2, DD, sh_hi",
+  "kind": "value",
+  "reported": "0.12",
+  "computed": "0.12",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_DD_mdd",
+  "location": "Table 2, DD, mdd",
+  "kind": "value",
+  "reported": "-4.09",
+  "computed": "-4.09",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_DD_mdd_lo",
+  "location": "Table 2, DD, mdd_lo",
+  "kind": "value",
+  "reported": "-4.86",
+  "computed": "-4.86",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_DD_mdd_hi",
+  "location": "Table 2, DD, mdd_hi",
+  "kind": "value",
+  "reported": "-3.39",
+  "computed": "-3.39",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_DD_coll",
+  "location": "Table 2, DD, coll",
+  "kind": "value",
+  "reported": "41.1",
+  "computed": "41.1",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_DD_coll_lo",
+  "location": "Table 2, DD, coll_lo",
+  "kind": "value",
+  "reported": "35.6",
+  "computed": "35.6",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_DD_coll_hi",
+  "location": "Table 2, DD, coll_hi",
+  "kind": "value",
+  "reported": "46.6",
+  "computed": "46.6",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_DD_expo",
+  "location": "Table 2, DD, expo",
+  "kind": "value",
+  "reported": "34.5",
+  "computed": "34.5",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_DD_agree",
+  "location": "Table 2, DD, agree",
+  "kind": "value",
+  "reported": "46.8",
+  "computed": "46.8",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_PBRS_ret",
+  "location": "Table 2, PBRS, ret",
+  "kind": "value",
+  "reported": "1.66",
+  "computed": "1.66",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_PBRS_ret_lo",
+  "location": "Table 2, PBRS, ret_lo",
+  "kind": "value",
+  "reported": "0.78",
+  "computed": "0.78",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_PBRS_ret_hi",
+  "location": "Table 2, PBRS, ret_hi",
+  "kind": "value",
+  "reported": "2.56",
+  "computed": "2.56",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_PBRS_sh",
+  "location": "Table 2, PBRS, sh",
+  "kind": "value",
+  "reported": "-0.29",
+  "computed": "-0.29",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_PBRS_sh_lo",
+  "location": "Table 2, PBRS, sh_lo",
+  "kind": "value",
+  "reported": "-0.46",
+  "computed": "-0.46",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_PBRS_sh_hi",
+  "location": "Table 2, PBRS, sh_hi",
+  "kind": "value",
+  "reported": "-0.12",
+  "computed": "-0.12",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_PBRS_mdd",
+  "location": "Table 2, PBRS, mdd",
+  "kind": "value",
+  "reported": "-5.12",
+  "computed": "-5.12",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_PBRS_mdd_lo",
+  "location": "Table 2, PBRS, mdd_lo",
+  "kind": "value",
+  "reported": "-5.95",
+  "computed": "-5.95",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_PBRS_mdd_hi",
+  "location": "Table 2, PBRS, mdd_hi",
+  "kind": "value",
+  "reported": "-4.31",
+  "computed": "-4.31",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_PBRS_coll",
+  "location": "Table 2, PBRS, coll",
+  "kind": "value",
+  "reported": "18.4",
+  "computed": "18.4",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_PBRS_coll_lo",
+  "location": "Table 2, PBRS, coll_lo",
+  "kind": "value",
+  "reported": "13.6",
+  "computed": "13.6",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_PBRS_coll_hi",
+  "location": "Table 2, PBRS, coll_hi",
+  "kind": "value",
+  "reported": "23.7",
+  "computed": "23.7",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_PBRS_expo",
+  "location": "Table 2, PBRS, expo",
+  "kind": "value",
+  "reported": "36.2",
+  "computed": "36.2",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_PBRS_agree",
+  "location": "Table 2, PBRS, agree",
+  "kind": "value",
+  "reported": "50.0",
+  "computed": "50.0",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_DSR_ret",
+  "location": "Table 2, DSR, ret",
+  "kind": "value",
+  "reported": "2.55",
+  "computed": "2.55",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_DSR_ret_lo",
+  "location": "Table 2, DSR, ret_lo",
+  "kind": "value",
+  "reported": "1.58",
+  "computed": "1.58",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_DSR_ret_hi",
+  "location": "Table 2, DSR, ret_hi",
+  "kind": "value",
+  "reported": "3.61",
+  "computed": "3.61",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_DSR_sh",
+  "location": "Table 2, DSR, sh",
+  "kind": "value",
+  "reported": "0.10",
+  "computed": "0.10",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_DSR_sh_lo",
+  "location": "Table 2, DSR, sh_lo",
+  "kind": "value",
+  "reported": "-0.02",
+  "computed": "-0.02",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_DSR_sh_hi",
+  "location": "Table 2, DSR, sh_hi",
+  "kind": "value",
+  "reported": "0.24",
+  "computed": "0.24",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_DSR_mdd",
+  "location": "Table 2, DSR, mdd",
+  "kind": "value",
+  "reported": "-4.27",
+  "computed": "-4.27",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_DSR_mdd_lo",
+  "location": "Table 2, DSR, mdd_lo",
+  "kind": "value",
+  "reported": "-5.06",
+  "computed": "-5.06",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_DSR_mdd_hi",
+  "location": "Table 2, DSR, mdd_hi",
+  "kind": "value",
+  "reported": "-3.54",
+  "computed": "-3.54",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_DSR_coll",
+  "location": "Table 2, DSR, coll",
+  "kind": "value",
+  "reported": "37.4",
+  "computed": "37.4",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_DSR_coll_lo",
+  "location": "Table 2, DSR, coll_lo",
+  "kind": "value",
+  "reported": "33.0",
+  "computed": "33.0",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_DSR_coll_hi",
+  "location": "Table 2, DSR, coll_hi",
+  "kind": "value",
+  "reported": "42.0",
+  "computed": "42.0",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_DSR_expo",
+  "location": "Table 2, DSR, expo",
+  "kind": "value",
+  "reported": "33.1",
+  "computed": "33.1",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_DSR_agree",
+  "location": "Table 2, DSR, agree",
+  "kind": "value",
+  "reported": "43.1",
+  "computed": "43.1",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_bh50_lo",
+  "location": "Table 2, benchmarks, bh50 CI low",
+  "kind": "value",
+  "reported": "3.14",
+  "computed": "3.14",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_bh50_hi",
+  "location": "Table 2, benchmarks, bh50 CI high",
+  "kind": "value",
+  "reported": "7.03",
+  "computed": "7.03",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_bh100_lo",
+  "location": "Table 2, benchmarks, bh100 CI low",
+  "kind": "value",
+  "reported": "6.33",
+  "computed": "6.33",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_bh100_hi",
+  "location": "Table 2, benchmarks, bh100 CI high",
+  "kind": "value",
+  "reported": "13.88",
+  "computed": "13.88",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_mom50_lo",
+  "location": "Table 2, benchmarks, mom50 CI low",
+  "kind": "value",
+  "reported": "-1.36",
+  "computed": "-1.36",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_mom50_hi",
+  "location": "Table 2, benchmarks, mom50 CI high",
+  "kind": "value",
+  "reported": "1.67",
+  "computed": "1.67",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_mom100_lo",
+  "location": "Table 2, benchmarks, mom100 CI low",
+  "kind": "value",
+  "reported": "-2.38",
+  "computed": "-2.38",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T2_mom100_hi",
+  "location": "Table 2, benchmarks, mom100 CI high",
+  "kind": "value",
+  "reported": "3.35",
+  "computed": "3.35",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "I_nboot",
+  "location": "Sec. 4.6: 5,000 bootstrap resamples",
+  "kind": "count",
+  "reported": "5000",
+  "computed": 5000,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "I_nclusters",
+  "location": "Sec. 4.6: 16 calendar-year clusters",
+  "kind": "count",
+  "reported": "16",
+  "computed": 16,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "I_holm_six",
+  "location": "Sec. 4.6: six comparisons per metric, Holm-adjusted",
+  "kind": "count",
+  "reported": "6",
+  "computed": 6,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Dc_870",
+  "location": "Sec. 6: 870 agent-runs",
+  "kind": "count",
+  "reported": "870",
+  "computed": 870,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "A_coll_shaped",
+  "location": "Abstract: SHAPED collapse",
+  "kind": "value",
+  "reported": "2.3",
+  "computed": "2.3",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "A_coll_raw",
+  "location": "Abstract: RAW collapse",
+  "kind": "value",
+  "reported": "22.4",
+  "computed": "22.4",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "A_coll_scaled",
+  "location": "Abstract: SCALED collapse",
+  "kind": "value",
+  "reported": "23.0",
+  "computed": "23.0",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "I_coll_raw",
+  "location": "Sec. 1 findings: 22.4%",
+  "kind": "value",
+  "reported": "22.4",
+  "computed": "22.4",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "I_coll_shaped",
+  "location": "Sec. 1 findings: 2.3%",
+  "kind": "value",
+  "reported": "2.3",
+  "computed": "2.3",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "I_coll_mom",
+  "location": "Sec. 1 findings: momentum bonus alone 0.7%",
+  "kind": "value",
+  "reported": "0.7",
+  "computed": "0.7",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "I_coll_scaled",
+  "location": "Sec. 1 findings: scale-matched control 23.0%",
+  "kind": "value",
+  "reported": "23.0",
+  "computed": "23.0",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "C_raw",
+  "location": "Sec. 5.1: raw return 22.4%",
+  "kind": "value",
+  "reported": "22.4",
+  "computed": "22.4",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "C_scaled",
+  "location": "Sec. 5.1: rescaled 23.0%",
+  "kind": "value",
+  "reported": "23.0",
+  "computed": "23.0",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "C_mom",
+  "location": "Sec. 5.1: momentum bonus 0.7%",
+  "kind": "value",
+  "reported": "0.7",
+  "computed": "0.7",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "C_shaped",
+  "location": "Sec. 5.1: momentum-shaped 2.3%",
+  "kind": "value",
+  "reported": "2.3",
+  "computed": "2.3",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "C_dd",
+  "location": "Sec. 5.1: drawdown penalty 41.1%",
+  "kind": "value",
+  "reported": "41.1",
+  "computed": "41.1",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "C_pbrs",
+  "location": "Sec. 5.1: potential-based 18.4%",
+  "kind": "value",
+  "reported": "18.4",
+  "computed": "18.4",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Cn_raw",
+  "location": "Sec. 7: 22.4%",
+  "kind": "value",
+  "reported": "22.4",
+  "computed": "22.4",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Cn_shaped",
+  "location": "Sec. 7: 2.3%",
+  "kind": "value",
+  "reported": "2.3",
+  "computed": "2.3",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "C_scaled_diff",
+  "location": "Sec. 5.1: difference +0.6 pp",
+  "kind": "value",
+  "reported": "0.6",
+  "computed": "0.6",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "C_scaled_holm",
+  "location": "Sec. 5.1: Holm p = 0.81",
+  "kind": "value",
+  "reported": "0.81",
+  "computed": "0.81",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "C_shaped_diff",
+  "location": "Sec. 5.1: difference from raw -20.1 pp",
+  "kind": "value",
+  "reported": "-20.1",
+  "computed": "-20.1",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "C_shaped_lo",
+  "location": "Sec. 5.1: 95% CI -26.0",
+  "kind": "value",
+  "reported": "-26.0",
+  "computed": "-26.0",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "C_shaped_hi",
+  "location": "Sec. 5.1: 95% CI -14.6",
+  "kind": "value",
+  "reported": "-14.6",
+  "computed": "-14.6",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "C_shaped_holm",
+  "location": "Sec. 5.1: Holm p < 0.001",
+  "kind": "text",
+  "reported": "p_holm < 0.001",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "Holm p = 1.37e-09"
+ },
+ {
+  "id": "Dc_fifth",
+  "location": "Sec. 6: affects more than a fifth of raw-return agents",
+  "kind": "text",
+  "reported": "RAW collapse > 20%",
+  "computed": true,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Fg2_caption",
+  "location": "Fig. 2 caption: 6,090 agents, 87 asset-years",
+  "kind": "text",
+  "reported": "as stated",
+  "computed": true,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "C_every_market",
+  "location": "Sec. 5.1: reduction holds in every market and both sub-periods; 0050.TW interval includes zero",
+  "kind": "text",
+  "reported": "8 subsample means < 0; CI below zero except 0050.TW",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "0050.TW interval [-11.4, 2.9]"
+ },
+ {
+  "id": "L_mixed",
+  "location": "Sec. 5.2: in 50 of the 87 asset-years some agents collapse and others trade",
+  "kind": "count",
+  "reported": "50",
+  "computed": 50,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "L_all10",
+  "location": "Sec. 5.2: all ten collapse in only one",
+  "kind": "count",
+  "reported": "1",
+  "computed": 1,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "A_fail_seeds",
+  "location": "Abstract: collapse varies across seeds",
+  "kind": "text",
+  "reported": "mixed cells exist",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "50 asset-years with some but not all RAW seeds collapsed"
+ },
+ {
+  "id": "L_down_rate",
+  "location": "Sec. 5.2: 16.2% in years with negative market return",
+  "kind": "value",
+  "reported": "16.2",
+  "computed": "16.2",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "L_up_rate",
+  "location": "Sec. 5.2: 24.8% in the other years",
+  "kind": "value",
+  "reported": "24.8",
+  "computed": "24.8",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "L_n_down",
+  "location": "Sec. 5.2: 24 asset-years with negative market return",
+  "kind": "count",
+  "reported": "24",
+  "computed": 24,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "L_n_up",
+  "location": "Sec. 5.2: the other 63",
+  "kind": "count",
+  "reported": "63",
+  "computed": 63,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "L_mkt_rho",
+  "location": "Sec. 5.2: rho with test-year market return 0.12",
+  "kind": "value",
+  "reported": "0.12",
+  "computed": "0.12",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "L_mkt_p",
+  "location": "Sec. 5.2: p = 0.26",
+  "kind": "value",
+  "reported": "0.26",
+  "computed": "0.26",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "L_tr_ret_rho",
+  "location": "Sec. 5.2: training-window annualized return rho 0.17",
+  "kind": "value",
+  "reported": "0.17",
+  "computed": "0.17",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "L_tr_ret_p",
+  "location": "Sec. 5.2: p = 0.11",
+  "kind": "value",
+  "reported": "0.11",
+  "computed": "0.11",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "L_tr_vol_rho",
+  "location": "Sec. 5.2: volatility rho -0.01",
+  "kind": "value",
+  "reported": "-0.01",
+  "computed": "-0.01",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "L_tr_vol_p",
+  "location": "Sec. 5.2: p = 0.96",
+  "kind": "value",
+  "reported": "0.96",
+  "computed": "0.96",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "L_tr_sh_rho",
+  "location": "Sec. 5.2: Sharpe rho 0.13",
+  "kind": "value",
+  "reported": "0.13",
+  "computed": "0.13",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "L_tr_sh_p",
+  "location": "Sec. 5.2: p = 0.23",
+  "kind": "value",
+  "reported": "0.23",
+  "computed": "0.23",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "L_tr_ac_rho",
+  "location": "Sec. 5.2: rank corr. of M10 and next-day return, rho 0.12",
+  "kind": "value",
+  "reported": "0.12",
+  "computed": "0.12",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "L_tr_ac_p",
+  "location": "Sec. 5.2: p = 0.26",
+  "kind": "value",
+  "reported": "0.26",
+  "computed": "0.26",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "L_tr_mom_rho",
+  "location": "Sec. 5.2: momentum rule's training return rho 0.23",
+  "kind": "value",
+  "reported": "0.23",
+  "computed": "0.23",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "L_tr_mom_p",
+  "location": "Sec. 5.2: p = 0.032",
+  "kind": "value",
+  "reported": "0.032",
+  "computed": "0.032",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "L_n_tests",
+  "location": "Sec. 5.2: unadjusted for the five tests",
+  "kind": "count",
+  "reported": "5",
+  "computed": 5,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "I_fail_train",
+  "location": "Sec. 1: collapse unrelated to profitability of the training window",
+  "kind": "text",
+  "reported": "training-window return: p>0.05",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "training-window return: p = 0.11"
+ },
+ {
+  "id": "L_cost0_raw",
+  "location": "Sec. 5.2: kappa = 0, raw collapse 21.0%",
+  "kind": "value",
+  "reported": "21.0",
+  "computed": "21.0",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "L_cost0_base",
+  "location": "Sec. 5.2: against 22.4% with costs",
+  "kind": "value",
+  "reported": "22.4",
+  "computed": "22.4",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "L_cost0_diff",
+  "location": "Sec. 5.2: difference -1.4",
+  "kind": "value",
+  "reported": "-1.4",
+  "computed": "-1.4",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "L_cost0_lo",
+  "location": "Sec. 5.2: CI -5.5",
+  "kind": "value",
+  "reported": "-5.5",
+  "computed": "-5.5",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "L_cost0_hi",
+  "location": "Sec. 5.2: CI 2.6",
+  "kind": "value",
+  "reported": "2.6",
+  "computed": "2.6",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "A_fail_cost",
+  "location": "Abstract: collapse persists without transaction costs",
+  "kind": "text",
+  "reported": "kappa=0 RAW collapse not lower",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "kappa = 0 minus baseline, RAW: [-5.5, 2.6]"
+ },
+ {
+  "id": "I_fail_cost",
+  "location": "Sec. 1: nearly as frequent without transaction costs",
+  "kind": "text",
+  "reported": "kappa=0 CI includes zero",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "[-5.5, 2.6]"
+ },
+ {
+  "id": "L_g99_raw",
+  "location": "Sec. 5.2: gamma = 0.99, rate 23.0%",
+  "kind": "value",
+  "reported": "23.0",
+  "computed": "23.0",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "L_long_raw",
+  "location": "Sec. 5.2: four times the steps, 14.1%",
+  "kind": "value",
+  "reported": "14.1",
+  "computed": "14.1",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "L_long_diff",
+  "location": "Sec. 5.2: difference -8.3",
+  "kind": "value",
+  "reported": "-8.3",
+  "computed": "-8.3",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "L_long_lo",
+  "location": "Sec. 5.2: CI -13.7",
+  "kind": "value",
+  "reported": "-13.7",
+  "computed": "-13.7",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "L_long_hi",
+  "location": "Sec. 5.2: CI -2.9",
+  "kind": "value",
+  "reported": "-2.9",
+  "computed": "-2.9",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "L_long_p",
+  "location": "Sec. 5.2: Wilcoxon p = 0.002",
+  "kind": "value",
+  "reported": "0.002",
+  "computed": "0.002",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "A_fail_long",
+  "location": "Abstract: collapse falls with longer training",
+  "kind": "text",
+  "reported": "long RAW collapse lower",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "[-13.7, -2.9]"
+ },
+ {
+  "id": "I_fail_long",
+  "location": "Sec. 1: less frequent with longer training",
+  "kind": "text",
+  "reported": "long CI below zero",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "[-13.7, -2.9]"
+ },
+ {
+  "id": "L_long_scaled_same",
+  "location": "Sec. 5.2: the scale control falls by the same amount",
+  "kind": "text",
+  "reported": "|diff SCALED - diff RAW| < 1 pp",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "SCALED -8.0 vs RAW -8.3"
+ },
+ {
+  "id": "L_long_shaped",
+  "location": "Sec. 5.2: under momentum shaping 1.7% collapse",
+  "kind": "value",
+  "reported": "1.7",
+  "computed": "1.7",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "P_ret_diff",
+  "location": "Sec. 5.3: SHAPED total return 1.28 pp lower",
+  "kind": "value",
+  "reported": "-1.28",
+  "computed": "-1.28",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "P_ret_lo",
+  "location": "Sec. 5.3: asset-year CI -2.58",
+  "kind": "value",
+  "reported": "-2.58",
+  "computed": "-2.58",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "P_ret_hi",
+  "location": "Sec. 5.3: asset-year CI -0.05",
+  "kind": "value",
+  "reported": "-0.05",
+  "computed": "-0.05",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "P_ret_holm",
+  "location": "Sec. 5.3: Holm p = 0.26",
+  "kind": "value",
+  "reported": "0.26",
+  "computed": "0.26",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "P_sh_diff",
+  "location": "Sec. 5.3: Sharpe -0.07",
+  "kind": "value",
+  "reported": "-0.07",
+  "computed": "-0.07",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "P_sh_lo",
+  "location": "Sec. 5.3: Sharpe CI -0.28",
+  "kind": "value",
+  "reported": "-0.28",
+  "computed": "-0.28",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "P_sh_hi",
+  "location": "Sec. 5.3: Sharpe CI 0.14",
+  "kind": "value",
+  "reported": "0.14",
+  "computed": "0.14",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "P_dd_diff",
+  "location": "Sec. 5.3: maximum drawdown 1.31 points deeper",
+  "kind": "value",
+  "reported": "-1.31",
+  "computed": "-1.31",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "P_dd_holm",
+  "location": "Sec. 5.3: Holm p < 0.001",
+  "kind": "text",
+  "reported": "p_holm < 0.001",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "Holm p = 8.0e-04"
+ },
+ {
+  "id": "A_no_ret",
+  "location": "Abstract: shaping raises neither total return ...",
+  "kind": "text",
+  "reported": "SHAPED-RAW return not positive",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "[-2.58, -0.05]"
+ },
+ {
+  "id": "A_no_sharpe",
+  "location": "Abstract: ... nor Sharpe ratio",
+  "kind": "text",
+  "reported": "SHAPED-RAW Sharpe not positive",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "[-0.28, 0.14]"
+ },
+ {
+  "id": "A_deeper_dd",
+  "location": "Abstract: deepens maximum drawdown",
+  "kind": "text",
+  "reported": "SHAPED-RAW maxDD negative, Holm p<0.05",
+  "computed": true,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "P_mom_same",
+  "location": "Sec. 5.3: the momentum bonus alone behaves the same way",
+  "kind": "text",
+  "reported": "MOM-RAW: return and Sharpe Holm p>=0.05, maxDD negative Holm p<0.05",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "Holm p: return 0.26, Sharpe 1.00, maxDD 4.3e-04"
+ },
+ {
+  "id": "P_scaled_pbrs_null",
+  "location": "Sec. 5.3: scale control and PBRS indistinguishable from raw on every metric",
+  "kind": "text",
+  "reported": "Holm p >= 0.05 for return, Sharpe, maxDD",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "smallest Holm p 0.24"
+ },
+ {
+  "id": "Dc_scale_baseline",
+  "location": "Sec. 6: at baseline the scale control behaves exactly like raw return",
+  "kind": "text",
+  "reported": "SCALED-RAW Holm p >= 0.05 on all four metrics",
+  "computed": true,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "P_no_bh50",
+  "location": "Sec. 5.3: no specification reaches the 50% buy-and-hold",
+  "kind": "text",
+  "reported": "all reward means < bh50",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "best reward 2.55 vs 5.04"
+ },
+ {
+  "id": "I_no_bh50",
+  "location": "Sec. 1: no specification beats an exposure-matched buy-and-hold",
+  "kind": "text",
+  "reported": "every reward mean return < 50% buy-and-hold",
+  "computed": true,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "P_dsr_sh",
+  "location": "Sec. 5.3: DSR Sharpe +0.35",
+  "kind": "value",
+  "reported": "0.35",
+  "computed": "0.35",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "P_dd_sh",
+  "location": "Sec. 5.3: DD Sharpe +0.25",
+  "kind": "value",
+  "reported": "0.25",
+  "computed": "0.25",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "P_dsr_sh_holm",
+  "location": "Sec. 5.3: DSR Holm p < 0.001",
+  "kind": "text",
+  "reported": "p_holm < 0.001",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "Holm p = 6.6e-06"
+ },
+ {
+  "id": "P_dd_sh_holm",
+  "location": "Sec. 5.3: DD Holm p = 0.03",
+  "kind": "value",
+  "reported": "0.03",
+  "computed": "0.03",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "P_dsr_ret",
+  "location": "Sec. 5.3: DSR total return +0.95 pp",
+  "kind": "value",
+  "reported": "0.95",
+  "computed": "0.95",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "P_dsr_ret_lo",
+  "location": "Sec. 5.3: CI 0.24",
+  "kind": "value",
+  "reported": "0.24",
+  "computed": "0.24",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "P_dsr_ret_hi",
+  "location": "Sec. 5.3: CI 1.64",
+  "kind": "value",
+  "reported": "1.64",
+  "computed": "1.64",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "P_dsr_ret_holm",
+  "location": "Sec. 5.3: Holm p = 0.016",
+  "kind": "value",
+  "reported": "0.016",
+  "computed": "0.016",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "P_ret_ylo",
+  "location": "Sec. 5.3: calendar-year CI -2.88",
+  "kind": "value",
+  "reported": "-2.88",
+  "computed": "-2.88",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "P_ret_yhi",
+  "location": "Sec. 5.3: calendar-year CI 0.18",
+  "kind": "value",
+  "reported": "0.18",
+  "computed": "0.18",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "P_dd_yearp",
+  "location": "Sec. 5.3: Wilcoxon on the 16 calendar-year means p = 0.009",
+  "kind": "value",
+  "reported": "0.009",
+  "computed": "0.009",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "P_dd_ylo",
+  "location": "Sec. 5.3: year-clustered interval -2.40",
+  "kind": "value",
+  "reported": "-2.40",
+  "computed": "-2.40",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "P_dd_yhi",
+  "location": "Sec. 5.3: year-clustered interval 0.08",
+  "kind": "value",
+  "reported": "0.08",
+  "computed": "0.08",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "P_rf0_dd",
+  "location": "Sec. 5.3: zero rf: DD Sharpe advantage +0.02",
+  "kind": "value",
+  "reported": "0.02",
+  "computed": "0.02",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "P_rf0_dd_p",
+  "location": "Sec. 5.3: p = 0.95",
+  "kind": "value",
+  "reported": "0.95",
+  "computed": "0.95",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "P_rf0_dsr",
+  "location": "Sec. 5.3: zero rf: DSR +0.14",
+  "kind": "value",
+  "reported": "0.14",
+  "computed": "0.14",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "P_rf0_dsr_holm",
+  "location": "Sec. 5.3: Holm p = 0.044",
+  "kind": "value",
+  "reported": "0.044",
+  "computed": "0.044",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Rb_rf0",
+  "location": "Sec. 5.7: zero rf removes DD advantage but not DSR's",
+  "kind": "text",
+  "reported": "DD p>0.05, DSR Holm p<0.05",
+  "computed": true,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "P_trading_neg_sharpe",
+  "location": "Sec. 5.3: trading agents average a negative Sharpe at 2% rf",
+  "kind": "sign",
+  "reported": "-",
+  "computed": "-",
+  "status": "reproduced",
+  "detail": "mean over all trading agents"
+ },
+ {
+  "id": "P_trading_pos_sharpe0",
+  "location": "Sec. 5.3: with zero rf trading agents average a positive Sharpe",
+  "kind": "sign",
+  "reported": "+",
+  "computed": "+",
+  "status": "reproduced",
+  "detail": "mean over all trading agents"
+ },
+ {
+  "id": "P_tr_dsr",
+  "location": "Sec. 5.3: trading agents, DSR Sharpe gain 0.57",
+  "kind": "value",
+  "reported": "0.57",
+  "computed": "0.57",
+  "status": "reproduced_note",
+  "detail": "design inferred: per asset-year mean over non-collapsed seeds, paired over asset-years where both rewards have a trading seed; no script in the repository"
+ },
+ {
+  "id": "P_tr_dsr_lo",
+  "location": "Sec. 5.3: CI 0.36",
+  "kind": "value",
+  "reported": "0.36",
+  "computed": "-",
+  "status": "not_verifiable",
+  "detail": "the script and random seed behind the trading-only intervals are not in the repository"
+ },
+ {
+  "id": "P_tr_dsr_hi",
+  "location": "Sec. 5.3: CI 0.79",
+  "kind": "value",
+  "reported": "0.79",
+  "computed": "-",
+  "status": "not_verifiable",
+  "detail": "the script and random seed behind the trading-only intervals are not in the repository"
+ },
+ {
+  "id": "P_tr_dd",
+  "location": "Sec. 5.3: trading agents, DD Sharpe gain 0.44",
+  "kind": "value",
+  "reported": "0.44",
+  "computed": "0.44",
+  "status": "reproduced_note",
+  "detail": "design inferred: per asset-year mean over non-collapsed seeds, paired over asset-years where both rewards have a trading seed; no script in the repository"
+ },
+ {
+  "id": "P_tr_dd_lo",
+  "location": "Sec. 5.3: CI 0.19",
+  "kind": "value",
+  "reported": "0.19",
+  "computed": "-",
+  "status": "not_verifiable",
+  "detail": "the script and random seed behind the trading-only intervals are not in the repository"
+ },
+ {
+  "id": "P_tr_dd_hi",
+  "location": "Sec. 5.3: CI 0.71",
+  "kind": "value",
+  "reported": "0.71",
+  "computed": "-",
+  "status": "not_verifiable",
+  "detail": "the script and random seed behind the trading-only intervals are not in the repository"
+ },
+ {
+  "id": "P_tr_shaped",
+  "location": "Sec. 5.3: trading SHAPED agents earn 1.5 pp less",
+  "kind": "value",
+  "reported": "-1.5",
+  "computed": "-1.5",
+  "status": "reproduced_note",
+  "detail": "design inferred: per asset-year mean over non-collapsed seeds, paired over asset-years where both rewards have a trading seed; no script in the repository"
+ },
+ {
+  "id": "P_tr_shaped_lo",
+  "location": "Sec. 5.3: CI -2.9",
+  "kind": "value",
+  "reported": "-2.9",
+  "computed": "-",
+  "status": "not_verifiable",
+  "detail": "the script and random seed behind the trading-only intervals are not in the repository"
+ },
+ {
+  "id": "P_tr_shaped_hi",
+  "location": "Sec. 5.3: CI -0.2",
+  "kind": "value",
+  "reported": "-0.2",
+  "computed": "-",
+  "status": "not_verifiable",
+  "detail": "the script and random seed behind the trading-only intervals are not in the repository"
+ },
+ {
+  "id": "K_expo_shaped",
+  "location": "Sec. 5.4: SHAPED in the asset on 45.7% of days",
+  "kind": "value",
+  "reported": "45.7",
+  "computed": "45.7",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "K_expo_raw",
+  "location": "Sec. 5.4: RAW 31.4%",
+  "kind": "value",
+  "reported": "31.4",
+  "computed": "31.4",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "K_agree_shaped",
+  "location": "Sec. 5.4: agreement 76.6%",
+  "kind": "value",
+  "reported": "76.6",
+  "computed": "76.6",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "K_agree_raw",
+  "location": "Sec. 5.4: against 42.0%",
+  "kind": "value",
+  "reported": "42.0",
+  "computed": "42.0",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "A_agree",
+  "location": "Abstract: same position as the rule on 77% of days",
+  "kind": "value",
+  "reported": "77",
+  "computed": "77",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "I_agree_shaped",
+  "location": "Sec. 1: 77% of days",
+  "kind": "value",
+  "reported": "77",
+  "computed": "77",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "I_agree_raw",
+  "location": "Sec. 1: against 42% for raw-return agents",
+  "kind": "value",
+  "reported": "42",
+  "computed": "42",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "K_pbrs_agree",
+  "location": "Sec. 5.4: PBRS agree on 50.0% of days",
+  "kind": "value",
+  "reported": "50.0",
+  "computed": "50.0",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "K_rho",
+  "location": "Sec. 5.4: Spearman rho = 0.87",
+  "kind": "value",
+  "reported": "0.87",
+  "computed": "0.87",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "A_rho",
+  "location": "Abstract: Spearman rho",
+  "kind": "value",
+  "reported": "0.87",
+  "computed": "0.87",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "I_rho",
+  "location": "Sec. 1: Spearman rho = 0.87",
+  "kind": "value",
+  "reported": "0.87",
+  "computed": "0.87",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "K_rho_p",
+  "location": "Sec. 5.4: p < 1e-27",
+  "kind": "text",
+  "reported": "p < 1e-27",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "p = 2.08e-28"
+ },
+ {
+  "id": "K_rho_raw",
+  "location": "Sec. 5.4: raw-return agents rho = 0.22",
+  "kind": "value",
+  "reported": "0.22",
+  "computed": "0.22",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "K_slope",
+  "location": "Sec. 5.4: slope 0.68",
+  "kind": "value",
+  "reported": "0.68",
+  "computed": "0.68",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "K_slope_lo",
+  "location": "Sec. 5.4: CI 0.60 (calendar years)",
+  "kind": "value",
+  "reported": "0.60",
+  "computed": "0.60",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "K_slope_hi",
+  "location": "Sec. 5.4: CI 0.75",
+  "kind": "value",
+  "reported": "0.75",
+  "computed": "0.75",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "K_icpt",
+  "location": "Sec. 5.4: intercept 0.22 pp",
+  "kind": "value",
+  "reported": "0.22",
+  "computed": "0.22",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "K_icpt_lo",
+  "location": "Sec. 5.4: CI -0.18",
+  "kind": "value",
+  "reported": "-0.18",
+  "computed": "-0.18",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "K_icpt_hi",
+  "location": "Sec. 5.4: CI 0.73",
+  "kind": "value",
+  "reported": "0.73",
+  "computed": "0.73",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "K_r2",
+  "location": "Sec. 5.4: R^2 0.79",
+  "kind": "value",
+  "reported": "0.79",
+  "computed": "0.79",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "K_raw_slope",
+  "location": "Sec. 5.4: raw slope 0.07",
+  "kind": "value",
+  "reported": "0.07",
+  "computed": "0.07",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "K_raw_r2",
+  "location": "Sec. 5.4: raw R^2 0.02",
+  "kind": "value",
+  "reported": "0.02",
+  "computed": "0.02",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "K_pbrs_slope",
+  "location": "Sec. 5.4: PBRS slope 0.26",
+  "kind": "value",
+  "reported": "0.26",
+  "computed": "0.26",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "K_rule",
+  "location": "Sec. 5.4: the rule earns 0.16% a year at 50% exposure",
+  "kind": "value",
+  "reported": "0.16",
+  "computed": "0.16",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "I_rule_zero",
+  "location": "Sec. 1: the rule's record over 2010-2025 is close to zero",
+  "kind": "text",
+  "reported": "|mom50| < 1 pp",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "0.16%"
+ },
+ {
+  "id": "Dc_diag",
+  "location": "Sec. 6: 77% and slope 0.68 with intercept indistinguishable from zero",
+  "kind": "text",
+  "reported": "agree rounds to 77, slope to 0.68, intercept CI includes zero",
+  "computed": true,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Fg4_caption",
+  "location": "Fig. 4 caption: mean of ten agents per asset-year",
+  "kind": "count",
+  "reported": "10",
+  "computed": 10,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "K_adv_slope",
+  "location": "Sec. 5.4: advantage on rule's excess return, slope 0.31",
+  "kind": "value",
+  "reported": "0.31",
+  "computed": "0.31",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "K_adv_lo",
+  "location": "Sec. 5.4: 95% CI 0.06",
+  "kind": "value",
+  "reported": "0.06",
+  "computed": "0.06",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "K_adv_hi",
+  "location": "Sec. 5.4: 95% CI 0.57",
+  "kind": "value",
+  "reported": "0.57",
+  "computed": "0.57",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "K_adv_rho",
+  "location": "Sec. 5.4: Spearman rho = 0.27",
+  "kind": "value",
+  "reported": "0.27",
+  "computed": "0.27",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "K_adv_p",
+  "location": "Sec. 5.4: p = 0.012",
+  "kind": "value",
+  "reported": "0.012",
+  "computed": "0.012",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "K_sd_shaped",
+  "location": "Sec. 5.4: within-cell SD 2.88 under shaping",
+  "kind": "value",
+  "reported": "2.88",
+  "computed": "2.88",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "K_sd_raw",
+  "location": "Sec. 5.4: 3.38 under raw return",
+  "kind": "value",
+  "reported": "3.38",
+  "computed": "3.38",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "K_sd_p",
+  "location": "Sec. 5.4: Wilcoxon p = 0.012",
+  "kind": "value",
+  "reported": "0.012",
+  "computed": "0.012",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "X_eza",
+  "location": "Sec. 5.5: South Africa -7.5",
+  "kind": "value",
+  "reported": "-7.5",
+  "computed": "-7.5",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "X_ewj",
+  "location": "Sec. 5.5: Japan -2.0",
+  "kind": "value",
+  "reported": "-2.0",
+  "computed": "-2.0",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "X_us_au_gld",
+  "location": "Sec. 5.5: US, Australia, gold indistinguishable from zero",
+  "kind": "text",
+  "reported": "CIs include zero",
+  "computed": true,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "X_p1",
+  "location": "Sec. 5.5: 2010-2018 -3.1",
+  "kind": "value",
+  "reported": "-3.1",
+  "computed": "-3.1",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "X_p2_zero",
+  "location": "Sec. 5.5: 2019-2025 indistinguishable from zero",
+  "kind": "text",
+  "reported": "CI includes zero",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "[-1.39, 2.54]"
+ },
+ {
+  "id": "X_tw",
+  "location": "Sec. 5.5: 0050.TW +4.9",
+  "kind": "value",
+  "reported": "4.9",
+  "computed": "4.9",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "I_tw_gain",
+  "location": "Sec. 1: Taiwan ETF +4.9 pp per year",
+  "kind": "value",
+  "reported": "4.9",
+  "computed": "4.9",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "X_tw_lo",
+  "location": "Sec. 5.5: CI 0.9",
+  "kind": "value",
+  "reported": "0.9",
+  "computed": "0.9",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "X_tw_hi",
+  "location": "Sec. 5.5: CI 9.5",
+  "kind": "value",
+  "reported": "9.5",
+  "computed": "9.5",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "X_tw_n",
+  "location": "Sec. 5.5: seven asset-years",
+  "kind": "count",
+  "reported": "7",
+  "computed": 7,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "X_n_sub",
+  "location": "Sec. 5.5: eight subsamples",
+  "kind": "count",
+  "reported": "8",
+  "computed": 8,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "I_only_one",
+  "location": "Sec. 1: only one of eight subsamples with a significant positive difference",
+  "kind": "text",
+  "reported": "exactly one of 8 CIs above zero (0050.TW)",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "subsamples with CI above zero: ['0050.TW']"
+ },
+ {
+  "id": "I_others_neg_or_zero",
+  "location": "Sec. 1: in the two periods and five other markets negative or indistinguishable",
+  "kind": "text",
+  "reported": "7 subsamples: CI includes zero or lies below",
+  "computed": true,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "A_single_window",
+  "location": "Abstract: single-window evaluation would have reported a significant gain",
+  "kind": "text",
+  "reported": "0050.TW CI above zero",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "0050.TW [0.9, 9.5]"
+ },
+ {
+  "id": "T3_RAW_avg_all",
+  "location": "Table 3, RAW, avg_all",
+  "kind": "value",
+  "reported": "48.4",
+  "computed": "48.4",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T3_RAW_avg_trading",
+  "location": "Table 3, RAW, avg_trading",
+  "kind": "value",
+  "reported": "67.3",
+  "computed": "67.3",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T3_RAW_max_all",
+  "location": "Table 3, RAW, max_all",
+  "kind": "value",
+  "reported": "112.4",
+  "computed": "112.4",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T3_RAW_max_trading",
+  "location": "Table 3, RAW, max_trading",
+  "kind": "value",
+  "reported": "144.5",
+  "computed": "144.5",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T3_SHAPED_avg_all",
+  "location": "Table 3, SHAPED, avg_all",
+  "kind": "value",
+  "reported": "53.7",
+  "computed": "53.7",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T3_SHAPED_avg_trading",
+  "location": "Table 3, SHAPED, avg_trading",
+  "kind": "value",
+  "reported": "54.9",
+  "computed": "54.9",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T3_SHAPED_max_all",
+  "location": "Table 3, SHAPED, max_all",
+  "kind": "value",
+  "reported": "157.7",
+  "computed": "157.7",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T3_SHAPED_max_trading",
+  "location": "Table 3, SHAPED, max_trading",
+  "kind": "value",
+  "reported": "161.7",
+  "computed": "161.7",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T3_SCALED_avg_all",
+  "location": "Table 3, SCALED, avg_all",
+  "kind": "value",
+  "reported": "49.3",
+  "computed": "49.3",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T3_SCALED_avg_trading",
+  "location": "Table 3, SCALED, avg_trading",
+  "kind": "value",
+  "reported": "68.2",
+  "computed": "68.2",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T3_SCALED_max_all",
+  "location": "Table 3, SCALED, max_all",
+  "kind": "value",
+  "reported": "110.5",
+  "computed": "110.5",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T3_SCALED_max_trading",
+  "location": "Table 3, SCALED, max_trading",
+  "kind": "value",
+  "reported": "142.1",
+  "computed": "142.1",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T3_MOM_avg_all",
+  "location": "Table 3, MOM, avg_all",
+  "kind": "value",
+  "reported": "56.7",
+  "computed": "56.7",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T3_MOM_avg_trading",
+  "location": "Table 3, MOM, avg_trading",
+  "kind": "value",
+  "reported": "57.1",
+  "computed": "57.1",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T3_MOM_max_all",
+  "location": "Table 3, MOM, max_all",
+  "kind": "value",
+  "reported": "161.2",
+  "computed": "161.2",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T3_MOM_max_trading",
+  "location": "Table 3, MOM, max_trading",
+  "kind": "value",
+  "reported": "162.4",
+  "computed": "162.4",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T3_DD_avg_all",
+  "location": "Table 3, DD, avg_all",
+  "kind": "value",
+  "reported": "31.6",
+  "computed": "31.6",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T3_DD_avg_trading",
+  "location": "Table 3, DD, avg_trading",
+  "kind": "value",
+  "reported": "53.9",
+  "computed": "53.9",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T3_DD_max_all",
+  "location": "Table 3, DD, max_all",
+  "kind": "value",
+  "reported": "79.0",
+  "computed": "79.0",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T3_DD_max_trading",
+  "location": "Table 3, DD, max_trading",
+  "kind": "value",
+  "reported": "132.3",
+  "computed": "132.3",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T3_PBRS_avg_all",
+  "location": "Table 3, PBRS, avg_all",
+  "kind": "value",
+  "reported": "50.8",
+  "computed": "50.8",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T3_PBRS_avg_trading",
+  "location": "Table 3, PBRS, avg_trading",
+  "kind": "value",
+  "reported": "64.5",
+  "computed": "64.5",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T3_PBRS_max_all",
+  "location": "Table 3, PBRS, max_all",
+  "kind": "value",
+  "reported": "123.1",
+  "computed": "123.1",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T3_PBRS_max_trading",
+  "location": "Table 3, PBRS, max_trading",
+  "kind": "value",
+  "reported": "151.3",
+  "computed": "151.3",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T3_DSR_avg_all",
+  "location": "Table 3, DSR, avg_all",
+  "kind": "value",
+  "reported": "30.9",
+  "computed": "30.9",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T3_DSR_avg_trading",
+  "location": "Table 3, DSR, avg_trading",
+  "kind": "value",
+  "reported": "53.7",
+  "computed": "53.7",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T3_DSR_max_all",
+  "location": "Table 3, DSR, max_all",
+  "kind": "value",
+  "reported": "84.5",
+  "computed": "84.5",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T3_DSR_max_trading",
+  "location": "Table 3, DSR, max_trading",
+  "kind": "value",
+  "reported": "136.6",
+  "computed": "136.6",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Du_text",
+  "location": "Sec. 5.6: trading SHAPED shorter average (54.9 vs 67.3) but longer maximum (161.7 vs 144.5)",
+  "kind": "text",
+  "reported": "as stated",
+  "computed": true,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Rb_agents_variant",
+  "location": "Sec. 5.7: 1,044 agents per variant",
+  "kind": "count",
+  "reported": "1044",
+  "computed": 1044,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Rb_agents_total",
+  "location": "Sec. 5.7: 4,176 in total",
+  "kind": "count",
+  "reported": "4176",
+  "computed": 4176,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Rb_minutes",
+  "location": "Sec. 5.7: 103 minutes",
+  "kind": "count",
+  "reported": "103",
+  "computed": "105",
+  "status": "differs",
+  "detail": "|diff|=2.3 > tol=0.5; sum of the four logged run times; wall clock from the first to the last log line 105.3 min"
+ },
+ {
+  "id": "Rb_peak",
+  "location": "Sec. 5.7: peak memory 1,573 MiB",
+  "kind": "count",
+  "reported": "1573",
+  "computed": 1573,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_baseline_coll_raw",
+  "location": "Table 4, baseline, coll_raw",
+  "kind": "value",
+  "reported": "22.4",
+  "computed": "22.4",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_baseline_coll_scaled",
+  "location": "Table 4, baseline, coll_scaled",
+  "kind": "value",
+  "reported": "23.0",
+  "computed": "23.0",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_baseline_coll_shaped",
+  "location": "Table 4, baseline, coll_shaped",
+  "kind": "value",
+  "reported": "2.3",
+  "computed": "2.3",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_baseline_ret",
+  "location": "Table 4, baseline, ret",
+  "kind": "value",
+  "reported": "-1.28",
+  "computed": "-1.28",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_baseline_ret_lo",
+  "location": "Table 4, baseline, ret_lo",
+  "kind": "value",
+  "reported": "-2.58",
+  "computed": "-2.58",
+  "status": "reproduced_note",
+  "detail": "design inferred: the baseline total-return interval is the analyze.py stream (Table 2), not the robustness stream, which gives [-2.61, -0.03]"
+ },
+ {
+  "id": "T4_baseline_ret_hi",
+  "location": "Table 4, baseline, ret_hi",
+  "kind": "value",
+  "reported": "-0.05",
+  "computed": "-0.05",
+  "status": "reproduced_note",
+  "detail": "design inferred: the baseline total-return interval is the analyze.py stream (Table 2), not the robustness stream, which gives [-2.61, -0.03]"
+ },
+ {
+  "id": "T4_baseline_mdd",
+  "location": "Table 4, baseline, mdd",
+  "kind": "value",
+  "reported": "-1.31",
+  "computed": "-1.31",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_baseline_mdd_lo",
+  "location": "Table 4, baseline, mdd_lo",
+  "kind": "value",
+  "reported": "-2.17",
+  "computed": "-2.17",
+  "status": "reproduced_note",
+  "detail": "design inferred: the baseline max-drawdown interval is the robustness_analyze.py stream"
+ },
+ {
+  "id": "T4_baseline_mdd_hi",
+  "location": "Table 4, baseline, mdd_hi",
+  "kind": "value",
+  "reported": "-0.46",
+  "computed": "-0.46",
+  "status": "reproduced_note",
+  "detail": "design inferred: the baseline max-drawdown interval is the robustness_analyze.py stream"
+ },
+ {
+  "id": "T4_cost0_coll_raw",
+  "location": "Table 4, cost0, coll_raw",
+  "kind": "value",
+  "reported": "21.0",
+  "computed": "21.0",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_cost0_coll_scaled",
+  "location": "Table 4, cost0, coll_scaled",
+  "kind": "value",
+  "reported": "18.4",
+  "computed": "18.4",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_cost0_coll_shaped",
+  "location": "Table 4, cost0, coll_shaped",
+  "kind": "value",
+  "reported": "0.9",
+  "computed": "0.9",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_cost0_ret",
+  "location": "Table 4, cost0, ret",
+  "kind": "value",
+  "reported": "-0.61",
+  "computed": "-0.61",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_cost0_ret_lo",
+  "location": "Table 4, cost0, ret_lo",
+  "kind": "value",
+  "reported": "-1.95",
+  "computed": "-1.95",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_cost0_ret_hi",
+  "location": "Table 4, cost0, ret_hi",
+  "kind": "value",
+  "reported": "0.74",
+  "computed": "0.74",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_cost0_mdd",
+  "location": "Table 4, cost0, mdd",
+  "kind": "value",
+  "reported": "-1.25",
+  "computed": "-1.25",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_cost0_mdd_lo",
+  "location": "Table 4, cost0, mdd_lo",
+  "kind": "value",
+  "reported": "-2.09",
+  "computed": "-2.09",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_cost0_mdd_hi",
+  "location": "Table 4, cost0, mdd_hi",
+  "kind": "value",
+  "reported": "-0.37",
+  "computed": "-0.37",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_long_coll_raw",
+  "location": "Table 4, long, coll_raw",
+  "kind": "value",
+  "reported": "14.1",
+  "computed": "14.1",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_long_coll_scaled",
+  "location": "Table 4, long, coll_scaled",
+  "kind": "value",
+  "reported": "14.9",
+  "computed": "14.9",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_long_coll_shaped",
+  "location": "Table 4, long, coll_shaped",
+  "kind": "value",
+  "reported": "1.7",
+  "computed": "1.7",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_long_ret",
+  "location": "Table 4, long, ret",
+  "kind": "value",
+  "reported": "-1.07",
+  "computed": "-1.07",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_long_ret_lo",
+  "location": "Table 4, long, ret_lo",
+  "kind": "value",
+  "reported": "-2.39",
+  "computed": "-2.39",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_long_ret_hi",
+  "location": "Table 4, long, ret_hi",
+  "kind": "value",
+  "reported": "0.18",
+  "computed": "0.18",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_long_mdd",
+  "location": "Table 4, long, mdd",
+  "kind": "value",
+  "reported": "-0.98",
+  "computed": "-0.98",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_long_mdd_lo",
+  "location": "Table 4, long, mdd_lo",
+  "kind": "value",
+  "reported": "-1.87",
+  "computed": "-1.87",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_long_mdd_hi",
+  "location": "Table 4, long, mdd_hi",
+  "kind": "value",
+  "reported": "-0.07",
+  "computed": "-0.07",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_lr1e4_coll_raw",
+  "location": "Table 4, lr1e4, coll_raw",
+  "kind": "value",
+  "reported": "23.0",
+  "computed": "23.0",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_lr1e4_coll_scaled",
+  "location": "Table 4, lr1e4, coll_scaled",
+  "kind": "value",
+  "reported": "30.7",
+  "computed": "30.7",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_lr1e4_coll_shaped",
+  "location": "Table 4, lr1e4, coll_shaped",
+  "kind": "value",
+  "reported": "2.0",
+  "computed": "2.0",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_lr1e4_ret",
+  "location": "Table 4, lr1e4, ret",
+  "kind": "value",
+  "reported": "-2.01",
+  "computed": "-2.01",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_lr1e4_ret_lo",
+  "location": "Table 4, lr1e4, ret_lo",
+  "kind": "value",
+  "reported": "-3.63",
+  "computed": "-3.63",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_lr1e4_ret_hi",
+  "location": "Table 4, lr1e4, ret_hi",
+  "kind": "value",
+  "reported": "-0.46",
+  "computed": "-0.46",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_lr1e4_mdd",
+  "location": "Table 4, lr1e4, mdd",
+  "kind": "value",
+  "reported": "-1.40",
+  "computed": "-1.40",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_lr1e4_mdd_lo",
+  "location": "Table 4, lr1e4, mdd_lo",
+  "kind": "value",
+  "reported": "-2.37",
+  "computed": "-2.37",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_lr1e4_mdd_hi",
+  "location": "Table 4, lr1e4, mdd_hi",
+  "kind": "value",
+  "reported": "-0.40",
+  "computed": "-0.40",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_gamma99_coll_raw",
+  "location": "Table 4, gamma99, coll_raw",
+  "kind": "value",
+  "reported": "23.0",
+  "computed": "23.0",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_gamma99_coll_scaled",
+  "location": "Table 4, gamma99, coll_scaled",
+  "kind": "value",
+  "reported": "20.4",
+  "computed": "20.4",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_gamma99_coll_shaped",
+  "location": "Table 4, gamma99, coll_shaped",
+  "kind": "value",
+  "reported": "2.3",
+  "computed": "2.3",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_gamma99_ret",
+  "location": "Table 4, gamma99, ret",
+  "kind": "value",
+  "reported": "-1.06",
+  "computed": "-1.06",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_gamma99_ret_lo",
+  "location": "Table 4, gamma99, ret_lo",
+  "kind": "value",
+  "reported": "-2.55",
+  "computed": "-2.55",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_gamma99_ret_hi",
+  "location": "Table 4, gamma99, ret_hi",
+  "kind": "value",
+  "reported": "0.37",
+  "computed": "0.37",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_gamma99_mdd",
+  "location": "Table 4, gamma99, mdd",
+  "kind": "value",
+  "reported": "-1.32",
+  "computed": "-1.32",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_gamma99_mdd_lo",
+  "location": "Table 4, gamma99, mdd_lo",
+  "kind": "value",
+  "reported": "-2.24",
+  "computed": "-2.24",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "T4_gamma99_mdd_hi",
+  "location": "Table 4, gamma99, mdd_hi",
+  "kind": "value",
+  "reported": "-0.34",
+  "computed": "-0.34",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Rb_cut_range",
+  "location": "Sec. 5.7: shaping cuts collapse by 12 to 21 pp",
+  "kind": "text",
+  "reported": "SHAPED-RAW collapse in [-21.5, -11.5]",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "-20.1, -12.4, -21.0, -20.7"
+ },
+ {
+  "id": "Rb_cut_p",
+  "location": "Sec. 5.7: Wilcoxon p < 0.001 in each variant",
+  "kind": "text",
+  "reported": "all p < 0.001",
+  "computed": true,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Rb_ret_never_pos",
+  "location": "Sec. 5.7: total-return difference never positive, -0.61 to -2.01",
+  "kind": "text",
+  "reported": "all means < 0",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "-0.61, -1.07, -2.01, -1.06"
+ },
+ {
+  "id": "Rb_dd_range",
+  "location": "Sec. 5.7: maxDD deeper in every variant by 0.98-1.40, every interval excludes zero",
+  "kind": "text",
+  "reported": "all CIs below zero",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "-1.25, -0.98, -1.40, -1.32"
+ },
+ {
+  "id": "Rb_agree_shaped",
+  "location": "Sec. 5.7: shaped agree 74%-77% in every variant",
+  "kind": "text",
+  "reported": "all in [73.5, 77.5)",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "77.4, 74.3, 77.1, 76.4"
+ },
+ {
+  "id": "Rb_agree_raw",
+  "location": "Sec. 5.7: raw agree 41%-43%",
+  "kind": "text",
+  "reported": "all in [40.5, 43.5)",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "40.9, 42.5, 42.2, 41.2"
+ },
+ {
+  "id": "Rb_cost_least",
+  "location": "Sec. 5.7: shaping costs least when trading is free",
+  "kind": "text",
+  "reported": "cost0 has the largest return diff",
+  "computed": true,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "A_four_variants",
+  "location": "Abstract: also under four alternative hyperparameter settings",
+  "kind": "text",
+  "reported": "in every variant: return and Sharpe not significantly positive, maxDD CI below zero",
+  "computed": true,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "I_four_changes",
+  "location": "Sec. 1: these results hold under four changes to the training hyperparameters",
+  "kind": "text",
+  "reported": "same as A_four_variants",
+  "computed": true,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Rb_scaled_three",
+  "location": "Sec. 5.7: under three of the four variants the scale control behaves like raw return",
+  "kind": "text",
+  "reported": "3 variants with no SCALED-RAW difference (CI includes zero) on all four metrics",
+  "computed": false,
+  "status": "differs",
+  "detail": "intervals excluding zero: cost0: max_drawdown; long: none; lr1e4: collapsed, total_return, sharpe_ratio; gamma99: max_drawdown"
+ },
+ {
+  "id": "Rb_16",
+  "location": "Sec. 5.7: one of 16 scale-control comparisons",
+  "kind": "count",
+  "reported": "16",
+  "computed": 16,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Rb_lr_coll_scaled",
+  "location": "Sec. 5.7: lr 1e-4, SCALED collapse 30.7%",
+  "kind": "value",
+  "reported": "30.7",
+  "computed": "30.7",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Rb_lr_coll_raw",
+  "location": "Sec. 5.7: against 23.0%",
+  "kind": "value",
+  "reported": "23.0",
+  "computed": "23.0",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Rb_lr_coll_diff",
+  "location": "Sec. 5.7: difference +7.8",
+  "kind": "value",
+  "reported": "7.8",
+  "computed": "7.8",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Rb_lr_coll_lo",
+  "location": "Sec. 5.7: CI 2.3",
+  "kind": "value",
+  "reported": "2.3",
+  "computed": "2.3",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Rb_lr_coll_hi",
+  "location": "Sec. 5.7: CI 13.5",
+  "kind": "value",
+  "reported": "13.5",
+  "computed": "13.5",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Rb_lr_ret",
+  "location": "Sec. 5.7: total return +0.83",
+  "kind": "value",
+  "reported": "0.83",
+  "computed": "0.83",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Rb_lr_ret_lo",
+  "location": "Sec. 5.7: CI 0.22",
+  "kind": "value",
+  "reported": "0.22",
+  "computed": "0.22",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Rb_lr_ret_hi",
+  "location": "Sec. 5.7: CI 1.45",
+  "kind": "value",
+  "reported": "1.45",
+  "computed": "1.45",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Rb_lr_sh",
+  "location": "Sec. 5.7: Sharpe +0.44",
+  "kind": "value",
+  "reported": "0.44",
+  "computed": "0.44",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Rb_lr_sh_lo",
+  "location": "Sec. 5.7: CI 0.23",
+  "kind": "value",
+  "reported": "0.23",
+  "computed": "0.23",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Rb_lr_sh_hi",
+  "location": "Sec. 5.7: CI 0.67",
+  "kind": "value",
+  "reported": "0.67",
+  "computed": "0.67",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Rb_shaped_vs_scale",
+  "location": "Sec. 5.7: shaping's effect on collapse does not depend on scale in any of five settings",
+  "kind": "text",
+  "reported": "SHAPED-SCALED collapse CI below zero in all five",
+  "computed": true,
+  "status": "reproduced_note",
+  "detail": "design inferred: no research output; fresh asset-year bootstrap with default_rng(0)"
+ },
+ {
+  "id": "Rb_year_cluster",
+  "location": "Sec. 5.7: year resampling changes no conclusion about collapse or mechanism",
+  "kind": "text",
+  "reported": "year-cluster CIs exclude zero for SHAPED/MOM collapse and the shaped slope",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "SHAPED collapse hi -12.4, MOM collapse hi -14.2, SHAPED slope lo 0.60"
+ }
+]
