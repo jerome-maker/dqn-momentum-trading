@@ -15,9 +15,15 @@ Q-Network (DQN) trading agents. The repository has two parts:
   momentum bonus alone, 0.7%.
 - **It is not a reward-scale effect.** A raw-return control rescaled to match the
   shaped reward's per-step dispersion (×4.3) collapses as often as raw return (23.0%).
+- **Collapse is a learning failure, not optimal inaction.** It is inconsistent across
+  seeds trained on the same data (mixed outcomes in 50 of 87 asset-years), unrelated
+  to the profitability of the training window, nearly as frequent with zero
+  transaction costs (21.0%), and less frequent with four times as many gradient
+  steps (14.1%).
 - **Shaping does not improve out-of-sample performance.** Across 87 asset-years,
-  total return and Sharpe ratio are statistically indistinguishable from raw return
-  (Wilcoxon signed-rank, Holm-adjusted), and maximum drawdown is deeper.
+  shaping raises neither total return nor Sharpe ratio (Wilcoxon signed-rank,
+  Holm-adjusted) and deepens maximum drawdown. This holds under four alternative
+  hyperparameter settings (zero cost, 4× gradient steps, learning rate 1e-4, γ = 0.99).
 - **Mechanism: the agent learns the rule written into the reward.** Shaped agents hold
   the same position as a 10-day momentum rule on 77% of days (raw-return agents: 42%),
   and their test-year returns track that rule's returns across asset-years
@@ -46,6 +52,22 @@ python analyze.py             # statistics (fold-level unit, Wilcoxon + Holm, cl
 python mechanism.py           # rule-imitation and collapse-vs-market analyses
 python make_figures_v2.py     # figures
 ```
+
+Robustness checks added after a simulated peer review (2026-12-02):
+
+```bash
+python review_extras.py       # collapsed seeds per cell, collapse vs training window,
+                              # calendar-year cluster bootstrap, mechanism regression, seed dispersion
+python sharpe_zero_rf.py      # Sharpe ratio with a zero risk-free rate
+python robustness.py          # RAW, SCALED, SHAPED under kappa = 0, 4x steps, lr 1e-4, gamma 0.99
+                              # (4 seeds per cell, 4,176 agents, ~103 min on a GTX 1060)
+python robustness_analyze.py  # tables in results_robustness/
+```
+
+One result of the robustness run qualifies the scale-control finding: with a learning
+rate of 1e-4 the scale-matched control collapses more often than raw return
+(30.7% vs 23.0%) and earns more. It is one of 16 unadjusted scale-control comparisons
+with four seeds per cell; it does not affect the effect of momentum shaping on collapse.
 
 `validate_replication.py` re-runs the original single-window setting with the new
 engine; it needs the checkpoint file produced by the notebook's Section 8.
