@@ -33,7 +33,7 @@ CELLS = [
         "本筆記本不這麼做；它把儲存的動作重新送進交易環境，重建每個代理人的投資組合價值與所有指標，"
         "再從頭重算稿件的每一張表。第 6 單元另外示範一次小規模的實際訓練。\n\n"
         "**重現檢查**：每個單元最後有一格呼叫 `reg.check(...)`，把重新算出的數字和 `findings.csv` 裡抄錄的稿件數字比對。"
-        "容許誤差只來自稿件印出的位數：印到小數第二位的 0.68，代表 0.675 到 0.685 之間的任何值。",
+        "容許誤差只來自稿件印出的位數：印到小數第二位的 0.69，代表 0.685 到 0.695 之間的任何值。",
         "# Unit 0 How to read this notebook\n\n"
         "**Skill tree.** The tree below is the table of contents and the order of the argument. Each node is a "
         "technique you could look up in a textbook; an edge means \"to understand B you first need A\". Units "
@@ -47,7 +47,7 @@ CELLS = [
         "small real training job as a demonstration.\n\n"
         "**Reproduction checks.** Each unit ends with cells that call `reg.check(...)`, comparing the recomputed "
         "number with the manuscript value transcribed in `findings.csv`. The tolerance comes only from the printed "
-        "precision: 0.68 printed to two decimals stands for any value from 0.675 to 0.685."
+        "precision: 0.69 printed to two decimals stands for any value from 0.685 to 0.695."
     ),
     mono("## Skill tree / 技能樹\n" + TREE),
     bi(

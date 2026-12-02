@@ -114,9 +114,23 @@ CELLS = [
     ),
     code(
         r'''
-        # the experimental panel, exactly as data_fetch.py builds clean_close_panel.pkl
-        panel = {tk: (raw[tk].Close[raw[tk].index >= "2014-01-02"] if tk == "0050.TW" else raw[tk].Close)
-                 for tk in TICKERS}
+        # the experimental panel, exactly as data_fetch.py builds clean_close_panel.pkl:
+        # 0050.TW from 2014-01-02, with Yahoo's adjustment break on an ex-dividend date corrected
+        # (the TWSE ex-dividend table is examined in the next section)
+        def fix_exdividend_breaks(c, ex, tol=0.001):
+            r = c.pct_change(); fixes = []
+            for d, row in ex.iterrows():
+                if d in c.index and d > c.index[0] and abs(r.loc[d] - row.total_return) > tol:
+                    k = (1 + r.loc[d]) / (1 + row.total_return)   # ratio of the two gross returns
+                    c = c.where(c.index >= d, c * k)               # scale earlier prices; later ones unchanged
+                    fixes.append((d, float(r.loc[d]), float(row.total_return), float(k)))
+            return c, fixes
+
+        ex_tw = pd.read_csv(EXP / "data" / "twse_0050_exdividend.csv", parse_dates=["date"]).set_index("date")
+        panel = {tk: raw[tk].Close for tk in TICKERS}
+        panel["0050.TW"], fixes = fix_exdividend_breaks(raw["0050.TW"].Close[raw["0050.TW"].index >= "2014-01-02"], ex_tw)
+        for d, ry, rt, k in fixes:
+            print(f"0050.TW {d.date()}: adjusted {ry:+.4f} vs dividend-inclusive {rt:+.4f}; earlier prices x {k:.6f}")
         print({tk: (str(c.index[0].date()), len(c)) for tk, c in panel.items()})
         '''
     ),
@@ -173,7 +187,13 @@ CELLS = [
         "`expansion/data_audit_twse.py` 從證交所開放資料（政府資料開放授權）下載 0050 的每日收盤價與除權息紀錄，"
         "寫成兩個小檔：除息日表 `twse_0050_exdividend.csv` 與交易日清單 `twse_0050_sessions.csv`。"
         "下一格把它們和 Yahoo 檔比對：逐一除息日比較還原報酬與含息報酬，再比較兩邊的交易日。"
-        "證交所的數字來自這兩個存檔，沒有在筆記本裡重新下載（證交所會限制自動化請求的頻率）。",
+        "證交所的數字來自這兩個存檔，沒有在筆記本裡重新下載（證交所會限制自動化請求的頻率）。\n\n"
+        "比對結果有一個除息日（2014-10-24）的還原報酬和含息報酬差了將近 8 個百分點，是 Yahoo 還原序列的斷點。"
+        "實驗用的面板（上一節建立）已經修正它：把該日之前的所有價格乘上兩個總報酬的比值 "
+        "$k = (1 + r^{\\mathrm{Yahoo}}_t) / (1 + r^{\\mathrm{tot}}_t)$，"
+        "於是該日報酬等於含息報酬，該日及之後的價格不變。之所以調整較早的價格而不是較晚的，"
+        "是因為狀態特徵含有價格水準 $\\log(p/100)$，保留近期價格可以讓所有測試年度的輸入完全不變。"
+        "下一格同時檢查原始檔與修正後的面板。",
         "### Checking against the Taiwan Stock Exchange: ex-dividend dates and the trading calendar\n\n"
         "An adjusted price adds the dividend back, so on an ex-dividend date the adjusted return should equal the "
         "dividend-inclusive return "
@@ -183,7 +203,15 @@ CELLS = [
         "table `twse_0050_exdividend.csv` and the list of sessions `twse_0050_sessions.csv`. The next cell compares "
         "them with the Yahoo file: the adjusted return against the dividend-inclusive return on each ex-dividend "
         "date, and the two sets of trading dates. The exchange's figures come from these two stored files and are "
-        "not downloaded again in the notebook (TWSE throttles automated requests)."
+        "not downloaded again in the notebook (TWSE throttles automated requests).\n\n"
+        "On one ex-dividend date (24 October 2014) the adjusted and dividend-inclusive returns differ by almost "
+        "eight percentage points, an adjustment break in Yahoo's series. The experimental panel (built in the "
+        "previous section) corrects it: every earlier price is multiplied by the ratio of the two gross returns, "
+        "$k = (1 + r^{\\mathrm{Yahoo}}_t) / (1 + r^{\\mathrm{tot}}_t)$, so that the return on that day equals the "
+        "dividend-inclusive one and prices from that day on are unchanged. Earlier rather than later prices are "
+        "scaled because the state includes the price level $\\log(p/100)$; keeping recent prices fixed leaves the "
+        "inputs of every test year exactly as they were. The next cell checks both the raw file and the corrected "
+        "panel."
     ),
     code(
         r'''
@@ -210,6 +238,19 @@ CELLS = [
         halt = extra[extra.year == 2025]
         print("2014-10-24 lies in training windows of", in_train, "and test windows of", in_test,
               "| 2025 flat days:", list(halt.date))
+
+        # the corrected panel used in the experiment
+        p50 = panel["0050.TW"]; rp = p50.pct_change()
+        raw50 = raw["0050.TW"].Close.reindex(p50.index)
+        fix_ok = (rp.reindex(ex.index) - ex.total_return).abs() <= 0.001
+        lim50 = pd.Series(np.where(rp.index < pd.Timestamp("2015-06-01"), 0.07, 0.10), index=rp.index)
+        breach_fixed = rp[1:][rp[1:].abs() > lim50[1:] + 1e-9]
+        later_same = bool(np.allclose(p50[p50.index >= d0], raw50[raw50.index >= d0], rtol=0, atol=0))
+        earlier_ratio = (p50[p50.index < d0] / raw50[raw50.index < d0])
+        print("corrected panel: ex-dividend dates matching within 0.1 pp:", int(fix_ok.sum()), "of", len(ex),
+              "| moves beyond the limit in force:", len(breach_fixed),
+              "| prices from 2014-10-24 unchanged:", later_same,
+              f"| earlier prices x {earlier_ratio.min():.6f}..{earlier_ratio.max():.6f}")
         '''
     ),
     code(
@@ -221,6 +262,10 @@ CELLS = [
         reg.check_text("D_0050_clean", list(breach.index) == [d0],
                        detail="; ".join(f"{d.date()} {x:+.2%}" for d, x in breach.items()) or "none")
         reg.check_text("D_break_one_fold", in_train == [2019] and not in_test)
+        reg.check("D_fix_k", fixes[0][3] if len(fixes) == 1 else np.nan)
+        reg.check_text("D_fix_clean", len(fixes) == 1 and fixes[0][0] == d0 and bool(fix_ok.all())
+                       and len(breach_fixed) == 0 and later_same,
+                       detail=f"{int(fix_ok.sum())}/{len(ex)} ex-dividend dates match; {len(breach_fixed)} limit breaches")
         reg.check_count("D_flat_days", len(extra))
         reg.check_text("D_flat_zero", bool((r_tw.reindex(extra) == 0).all()))
         reg.check_count("D_halt_days", len(halt))

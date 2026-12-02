@@ -4,55 +4,55 @@ DD      cells with 0 collapsed:  8  1-9: 75  10:  4
 MOM     cells with 0 collapsed: 83  1-9:  4  10:  0
 SHAPED  cells with 0 collapsed: 80  1-9:  7  10:  0
 PBRS    cells with 0 collapsed: 44  1-9: 43  10:  0
-RAW     cells with 0 collapsed: 36  1-9: 50  10:  1
+RAW     cells with 0 collapsed: 37  1-9: 49  10:  1
 SCALED  cells with 0 collapsed: 41  1-9: 45  10:  1
 
 == 2. RAW collapse rate vs training-window characteristics (Spearman, 87 asset-years) ==
-  annualized return                   rho=+0.17  p=0.107
-  volatility                          rho=-0.01  p=0.958
-  Sharpe                              rho=+0.13  p=0.233
-  50% momentum-rule annual return     rho=+0.23  p=0.032
-  Spearman(M10, next-day ret)         rho=+0.12  p=0.258
+  annualized return                   rho=+0.17  p=0.116
+  volatility                          rho=+0.02  p=0.877
+  Sharpe                              rho=+0.12  p=0.281
+  50% momentum-rule annual return     rho=+0.22  p=0.045
+  Spearman(M10, next-day ret)         rho=+0.10  p=0.365
 
 == 3. Paired differences vs RAW, calendar-year cluster bootstrap (16 clusters) ==
-  SHAPED  total_return  mean=  -1.28  year-cluster CI [  -2.88,   +0.18]  Wilcoxon on 16 year means p=0.193
-  SHAPED  sharpe_ratio  mean=  -0.07  year-cluster CI [  -0.35,   +0.19]  Wilcoxon on 16 year means p=0.669
-  SHAPED  max_drawdown  mean=  -1.31  year-cluster CI [  -2.40,   +0.08]  Wilcoxon on 16 year means p=0.009
-  SHAPED  collapsed     mean= -20.11  year-cluster CI [ -28.20,  -12.44]  Wilcoxon on 16 year means p=0.001
-  SCALED  total_return  mean=  +0.11  year-cluster CI [  -0.31,   +0.62]  Wilcoxon on 16 year means p=0.528
-  SCALED  sharpe_ratio  mean=  -0.01  year-cluster CI [  -0.13,   +0.10]  Wilcoxon on 16 year means p=0.821
-  SCALED  max_drawdown  mean=  -0.03  year-cluster CI [  -0.20,   +0.17]  Wilcoxon on 16 year means p=0.706
-  SCALED  collapsed     mean=  +0.57  year-cluster CI [  -1.65,   +2.70]  Wilcoxon on 16 year means p=0.410
-  MOM     total_return  mean=  -1.48  year-cluster CI [  -3.23,   +0.14]  Wilcoxon on 16 year means p=0.144
-  MOM     sharpe_ratio  mean=  -0.11  year-cluster CI [  -0.41,   +0.17]  Wilcoxon on 16 year means p=0.404
-  MOM     max_drawdown  mean=  -1.45  year-cluster CI [  -2.55,   -0.05]  Wilcoxon on 16 year means p=0.009
-  MOM     collapsed     mean= -21.72  year-cluster CI [ -30.00,  -14.17]  Wilcoxon on 16 year means p=0.000
-  DD      total_return  mean=  +0.44  year-cluster CI [  -0.27,   +1.13]  Wilcoxon on 16 year means p=0.404
-  DD      sharpe_ratio  mean=  +0.25  year-cluster CI [  +0.11,   +0.39]  Wilcoxon on 16 year means p=0.008
-  DD      max_drawdown  mean=  +0.76  year-cluster CI [  +0.20,   +1.33]  Wilcoxon on 16 year means p=0.021
-  DD      collapsed     mean= +18.74  year-cluster CI [ +12.55,  +24.35]  Wilcoxon on 16 year means p=0.001
-  PBRS    total_return  mean=  +0.06  year-cluster CI [  -0.69,   +0.83]  Wilcoxon on 16 year means p=0.706
-  PBRS    sharpe_ratio  mean=  -0.04  year-cluster CI [  -0.19,   +0.09]  Wilcoxon on 16 year means p=0.632
-  PBRS    max_drawdown  mean=  -0.26  year-cluster CI [  -0.72,   +0.21]  Wilcoxon on 16 year means p=0.274
-  PBRS    collapsed     mean=  -4.02  year-cluster CI [  -7.91,   -0.35]  Wilcoxon on 16 year means p=0.148
-  DSR     total_return  mean=  +0.95  year-cluster CI [  +0.21,   +1.74]  Wilcoxon on 16 year means p=0.034
-  DSR     sharpe_ratio  mean=  +0.35  year-cluster CI [  +0.25,   +0.47]  Wilcoxon on 16 year means p=0.000
-  DSR     max_drawdown  mean=  +0.59  year-cluster CI [  +0.03,   +1.11]  Wilcoxon on 16 year means p=0.034
-  DSR     collapsed     mean= +14.94  year-cluster CI [  +8.00,  +21.65]  Wilcoxon on 16 year means p=0.004
+  SHAPED  total_return  mean=  -1.29  year-cluster CI [  -2.88,   +0.17]  Wilcoxon on 16 year means p=0.193
+  SHAPED  sharpe_ratio  mean=  -0.08  year-cluster CI [  -0.35,   +0.18]  Wilcoxon on 16 year means p=0.632
+  SHAPED  max_drawdown  mean=  -1.31  year-cluster CI [  -2.39,   +0.08]  Wilcoxon on 16 year means p=0.009
+  SHAPED  collapsed     mean= -19.89  year-cluster CI [ -27.98,  -12.39]  Wilcoxon on 16 year means p=0.001
+  SCALED  total_return  mean=  +0.07  year-cluster CI [  -0.32,   +0.55]  Wilcoxon on 16 year means p=0.528
+  SCALED  sharpe_ratio  mean=  -0.02  year-cluster CI [  -0.14,   +0.08]  Wilcoxon on 16 year means p=0.706
+  SCALED  max_drawdown  mean=  -0.02  year-cluster CI [  -0.20,   +0.18]  Wilcoxon on 16 year means p=0.744
+  SCALED  collapsed     mean=  +0.80  year-cluster CI [  -1.12,   +2.74]  Wilcoxon on 16 year means p=0.410
+  MOM     total_return  mean=  -1.52  year-cluster CI [  -3.25,   +0.07]  Wilcoxon on 16 year means p=0.130
+  MOM     sharpe_ratio  mean=  -0.13  year-cluster CI [  -0.42,   +0.16]  Wilcoxon on 16 year means p=0.375
+  MOM     max_drawdown  mean=  -1.44  year-cluster CI [  -2.55,   -0.04]  Wilcoxon on 16 year means p=0.009
+  MOM     collapsed     mean= -21.49  year-cluster CI [ -29.77,  -13.98]  Wilcoxon on 16 year means p=0.000
+  DD      total_return  mean=  +0.37  year-cluster CI [  -0.30,   +1.01]  Wilcoxon on 16 year means p=0.404
+  DD      sharpe_ratio  mean=  +0.24  year-cluster CI [  +0.11,   +0.37]  Wilcoxon on 16 year means p=0.008
+  DD      max_drawdown  mean=  +0.78  year-cluster CI [  +0.22,   +1.34]  Wilcoxon on 16 year means p=0.018
+  DD      collapsed     mean= +19.20  year-cluster CI [ +13.02,  +24.70]  Wilcoxon on 16 year means p=0.001
+  PBRS    total_return  mean=  +0.04  year-cluster CI [  -0.69,   +0.81]  Wilcoxon on 16 year means p=0.669
+  PBRS    sharpe_ratio  mean=  -0.04  year-cluster CI [  -0.19,   +0.10]  Wilcoxon on 16 year means p=0.669
+  PBRS    max_drawdown  mean=  -0.24  year-cluster CI [  -0.70,   +0.23]  Wilcoxon on 16 year means p=0.323
+  PBRS    collapsed     mean=  -3.56  year-cluster CI [  -7.67,   +0.35]  Wilcoxon on 16 year means p=0.233
+  DSR     total_return  mean=  +0.92  year-cluster CI [  +0.19,   +1.70]  Wilcoxon on 16 year means p=0.034
+  DSR     sharpe_ratio  mean=  +0.35  year-cluster CI [  +0.25,   +0.46]  Wilcoxon on 16 year means p=0.000
+  DSR     max_drawdown  mean=  +0.60  year-cluster CI [  +0.04,   +1.11]  Wilcoxon on 16 year means p=0.025
+  DSR     collapsed     mean= +15.40  year-cluster CI [  +8.71,  +21.84]  Wilcoxon on 16 year means p=0.003
 
 == 4. Regression of asset-year agent return on 50% momentum-rule return (pp) ==
-  SHAPED  slope=0.68 [0.60, 0.75]  intercept=+0.22 [-0.18, +0.73]  R2=0.79
-  MOM     slope=0.71 [0.60, 0.82]  intercept=+0.01 [-0.38, +0.57]  R2=0.78
-  RAW     slope=0.07 [-0.07, 0.15]  intercept=+1.59 [+0.68, +2.57]  R2=0.02
-  SCALED  slope=0.10 [-0.04, 0.18]  intercept=+1.70 [+0.87, +2.62]  R2=0.03
+  SHAPED  slope=0.69 [0.61, 0.76]  intercept=+0.23 [-0.15, +0.73]  R2=0.80
+  MOM     slope=0.71 [0.60, 0.82]  intercept=-0.01 [-0.41, +0.56]  R2=0.77
+  RAW     slope=0.08 [-0.06, 0.16]  intercept=+1.62 [+0.71, +2.58]  R2=0.02
+  SCALED  slope=0.09 [-0.04, 0.18]  intercept=+1.68 [+0.86, +2.61]  R2=0.03
   PBRS    slope=0.26 [0.14, 0.35]  intercept=+1.62 [+0.64, +2.55]  R2=0.19
 
 == 5. Within-cell standard deviation of total return across the ten seeds (pp), mean over asset-years ==
-  DSR     3.77
-  DD      4.32
-  MOM     2.65
+  DSR     3.76
+  DD      4.29
+  MOM     2.63
   SHAPED  2.88
-  PBRS    3.79
-  RAW     3.38
-  SCALED  3.27
-  SHAPED - RAW: -0.50, Wilcoxon p=0.0117
+  PBRS    3.77
+  RAW     3.40
+  SCALED  3.23
+  SHAPED - RAW: -0.52, Wilcoxon p=0.0072

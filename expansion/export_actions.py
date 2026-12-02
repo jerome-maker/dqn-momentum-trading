@@ -58,6 +58,11 @@ def main():
     print("robustness:", acts.shape)
 
     # single-window replication (Section 4.4): metrics only, no prices.
+    # Needs the two checkpoint files of the original run; without them the existing validation_runs.csv is kept.
+    if not (os.path.exists(os.path.join(HERE, "results_validate_replication.pkl"))
+            and os.path.exists(os.path.join(HERE, "..", "reward_comparison_checkpoint_pinned.pkl"))):
+        print("validation: checkpoint files not found, results/validation_runs.csv left unchanged")
+        return
     # results_validate_replication.pkl was written by a pandas build whose StringDtype takes a third
     # argument (na_value); pandas 2.2 cannot unpickle it as is, so accept and drop that argument.
     from pandas.core.arrays import string_ as _S

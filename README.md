@@ -10,15 +10,15 @@ Q-Network (DQN) trading agents. The repository has two parts:
 
 ## Main findings (`expansion/`)
 
-- **Momentum shaping cures policy collapse.** Under raw-return reward, 22.4% of
+- **Momentum shaping cures policy collapse.** Under raw-return reward, 22.2% of
   agents never trade in their test year; under momentum shaping, 2.3%; with the
   momentum bonus alone, 0.7%.
 - **It is not a reward-scale effect.** A raw-return control rescaled to match the
   shaped reward's per-step dispersion (×4.3) collapses as often as raw return (23.0%).
 - **Collapse is a learning failure, not optimal inaction.** It is inconsistent across
-  seeds trained on the same data (mixed outcomes in 50 of 87 asset-years), unrelated
+  seeds trained on the same data (mixed outcomes in 49 of 87 asset-years), unrelated
   to the profitability of the training window, nearly as frequent with zero
-  transaction costs (21.0%), and less frequent with four times as many gradient
+  transaction costs (20.7%), and less frequent with four times as many gradient
   steps (14.1%).
 - **Shaping does not improve out-of-sample performance.** Across 87 asset-years,
   shaping raises neither total return nor Sharpe ratio (Wilcoxon signed-rank,
@@ -27,9 +27,9 @@ Q-Network (DQN) trading agents. The repository has two parts:
 - **Mechanism: the agent learns the rule written into the reward.** Shaped agents hold
   the same position as a 10-day momentum rule on 77% of days (raw-return agents: 42%),
   and their test-year returns track that rule's returns across asset-years
-  (Spearman ρ = 0.87; raw-return agents ρ = 0.22).
+  (Spearman ρ = 0.87; raw-return agents ρ = 0.24).
 - **A single window can mislead.** On 0050.TW over 2019–2025 alone, shaped agents beat
-  raw-return agents by +4.9 percentage points a year — the kind of result the original
+  raw-return agents by +4.7 percentage points a year — the kind of result the original
   notebook reported. Across the other markets and periods the difference is zero or
   negative.
 
@@ -41,13 +41,13 @@ Requirements: see `requirements.txt` (Python 3.11, PyTorch with CUDA). Run from
 `expansion/`:
 
 ```bash
-python data_fetch.py          # download prices for the fixed window 2004-01-02 .. 2026-06-22
+python data_fetch.py          # download prices for 2004-01-02 .. 2026-06-22 and build the cleaned panel
 python data_fingerprint.py    # verify the download against data/price_data_fingerprint.csv
 python folds.py               # build the 87 walk-forward asset-years
 python validate_env.py        # step-by-step check of the GPU environment against the notebook's
 python validate_env_numpy.py  # same check for the CPU environment used in training
 python calibrate_scale.py     # reward-scale calibration for the scale-matched control (k = 4.3)
-python run_grid.py            # train 6,090 agents; checkpoints after each batch (~2.5 h on a GTX 1060)
+python run_grid.py            # train 6,090 agents; checkpoints after each batch (~2.4 h on a GTX 1060)
 python analyze.py             # statistics (fold-level unit, Wilcoxon + Holm, cluster bootstrap)
 python mechanism.py           # rule-imitation and collapse-vs-market analyses
 python make_figures_v2.py     # figures
@@ -60,7 +60,7 @@ python review_extras.py       # collapsed seeds per cell, collapse vs training w
                               # calendar-year cluster bootstrap, mechanism regression, seed dispersion
 python sharpe_zero_rf.py      # Sharpe ratio with a zero risk-free rate
 python robustness.py          # RAW, SCALED, SHAPED under kappa = 0, 4x steps, lr 1e-4, gamma 0.99
-                              # (4 seeds per cell, 4,176 agents, ~105 min on a GTX 1060)
+                              # (4 seeds per cell, 4,176 agents, ~102 min on a GTX 1060)
 python robustness_analyze.py  # tables in results_robustness/
 python shaped_vs_scaled.py    # momentum-shaped minus scale-matched collapse in each of the five settings
 python trading_only.py        # supplementary comparison among agents that traded (Section 5.3)
@@ -68,7 +68,7 @@ python trading_only.py        # supplementary comparison among agents that trade
 
 One result of the robustness run qualifies the scale-control finding: with a learning
 rate of 1e-4 the scale-matched control collapses more often than raw return
-(30.7% vs 23.0%) and earns more. It is one of 16 unadjusted scale-control comparisons
+(30.5% vs 22.7%) and earns more. It is one of 16 unadjusted scale-control comparisons
 with four seeds per cell; it does not affect the effect of momentum shaping on collapse.
 
 `validate_replication.py` re-runs the original single-window setting with the new
@@ -130,8 +130,11 @@ Taiwan's ±7% price limit. 0050.TW is therefore used only from 2014-01-02
 `data_audit_twse.py` checks that period against the Taiwan Stock Exchange's unadjusted closes and ex-dividend records
 (TWSE open data; derived files `data/twse_0050_exdividend.csv` and `data/twse_0050_sessions.csv`). The adjusted series
 matches the dividend-inclusive return to within 0.1 percentage points on 21 of the 22 ex-dividend dates; on
-2014-10-24 it rises 7.1% where the dividend-inclusive return is −0.7%. That day lies only in the training window of
-the 0050.TW 2019 asset-year and is left in place. The series also repeats the previous price on 11 days without a
+2014-10-24 it rises 7.1% where the dividend-inclusive return is −0.7%. `data_fetch.py` corrects
+it by multiplying all earlier 0050.TW prices by the ratio of the two gross returns (1.079), so that the return on
+that day equals the dividend-inclusive one and later prices, including every test year, are unchanged; the day lies
+only in the training window of the 0050.TW 2019 asset-year. All results in this repository were computed on the
+corrected series (2026-12-03 rerun). The series also repeats the previous price on 11 days without a
 session (typhoon closures; the June 2025 split halt, in the 2025 test year) and omits 11 sessions, mostly Saturday
 make-up days; neither changes cumulative returns.
 

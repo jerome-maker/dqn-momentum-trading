@@ -115,7 +115,7 @@ CELLS = [
         reg.check_text("Du_text", du.loc["SHAPED", "avg_trading"] < du.loc["RAW", "avg_trading"]
                        and du.loc["SHAPED", "max_trading"] > du.loc["RAW", "max_trading"]
                        and (du.loc["SHAPED", "avg_trading"], du.loc["RAW", "avg_trading"], du.loc["SHAPED", "max_trading"],
-                            du.loc["RAW", "max_trading"]) == (54.9, 67.3, 161.7, 144.5))
+                            du.loc["RAW", "max_trading"]) == (54.9, 67.0, 161.6, 144.4))
         '''
     ),
     # ------------------------------------------------------------------ X3
@@ -194,9 +194,15 @@ CELLS = [
         reg.check_text("Rb_cut_range", all(-21.5 <= c <= -11.5 for c in cut), detail=", ".join(f"{c:.1f}" for c in cut))
         reg.check_text("Rb_cut_p", all(P_(v, "SHAPED-RAW", "collapsed").p < 0.001 for v in VARIANTS))
         rets = {v: P_(v, "SHAPED-RAW", "total_return")["mean"] for v in VARIANTS}
-        reg.check_text("Rb_ret_never_pos", all(r_ < 0 for r_ in rets.values()), detail=", ".join(f"{r_:.2f}" for r_ in rets.values()))
-        reg.check_text("Rb_dd_range", all(P_(v, "SHAPED-RAW", "max_drawdown").hi < 0 for v in VARIANTS),
-                       detail=", ".join(f"{P_(v, 'SHAPED-RAW', 'max_drawdown')['mean']:.2f}" for v in VARIANTS))
+        # "never positive, ranging from -0.62 points without transaction costs to -2.02 with the smaller learning rate"
+        reg.check_text("Rb_ret_never_pos", all(r_ < 0 for r_ in rets.values())
+                       and max(rets, key=rets.get) == "cost0" and min(rets, key=rets.get) == "lr1e4",
+                       detail=", ".join(f"{v} {r_:.2f}" for v, r_ in rets.items()))
+        # "deeper in every variant, by between 1.00 and 1.39 points, with every interval excluding zero"
+        dds = {v: -P_(v, "SHAPED-RAW", "max_drawdown")["mean"] for v in VARIANTS}
+        reg.check_text("Rb_dd_range", all(P_(v, "SHAPED-RAW", "max_drawdown").hi < 0 for v in VARIANTS)
+                       and (round(min(dds.values()), 2), round(max(dds.values()), 2)) == (1.00, 1.39),
+                       detail=", ".join(f"{v} {d:.2f}" for v, d in dds.items()))
         ag_sh = [rb_summ.loc[(v, "SHAPED"), "agree"] for v in VARIANTS]
         ag_raw = [rb_summ.loc[(v, "RAW"), "agree"] for v in VARIANTS]
         reg.check_text("Rb_agree_shaped", all(73.5 <= a < 77.5 for a in ag_sh), detail=", ".join(f"{a:.1f}" for a in ag_sh))

@@ -178,7 +178,11 @@ CELLS = [
         reg.check("P_rf0_dd", z0.loc["drawdown_only", "diff"]); reg.check("P_rf0_dd_p", z0.loc["drawdown_only", "p"])
         reg.check("P_rf0_dsr", z0.loc["differential_sharpe", "diff"])
         reg.check("P_rf0_dsr_holm", z0.loc["differential_sharpe", "p_holm"])
-        reg.check_text("Rb_rf0", z0.loc["drawdown_only", "p"] > 0.05 and z0.loc["differential_sharpe", "p_holm"] < 0.05)
+        reg.check("P_rf0_dsr_p", z0.loc["differential_sharpe", "p"])
+        reg.check_text("Rb_rf0", z0.loc["drawdown_only", "p"] > 0.05 and z0.loc["differential_sharpe", "p"] < 0.05
+                       and z0.loc["differential_sharpe", "p_holm"] >= 0.05,
+                       detail=f"DD p {z0.loc['drawdown_only', 'p']:.3f}; DSR p {z0.loc['differential_sharpe', 'p']:.4f}, "
+                              f"Holm {z0.loc['differential_sharpe', 'p_holm']:.4f}")
         trading = ag[ag.collapsed == 0]
         print(f"trading agents: mean Sharpe at 2% rf {trading.sharpe_ratio.mean():+.3f}, at zero rf {trading.sharpe0.mean():+.3f}")
         reg.check_sign("P_trading_neg_sharpe", trading.sharpe_ratio.mean(), detail="mean over all trading agents")
@@ -289,7 +293,7 @@ CELLS = [
         reg.check("K_pbrs_slope", mech.loc["PBRS", "slope"])
         reg.check("K_rule", bw["mom50"].mean() * 100)
         reg.check_text("I_rule_zero", abs(bw["mom50"].mean() * 100) < 1, detail=f"{bw['mom50'].mean() * 100:.2f}%")
-        reg.check_text("Dc_diag", round(t1v("momentum_shaped", "agree_mom50")[0]) == 77 and round(s_.slope, 2) == 0.68
+        reg.check_text("Dc_diag", round(t1v("momentum_shaped", "agree_mom50")[0]) == 77 and round(s_.slope, 2) == 0.69
                        and s_.icpt_lo <= 0 <= s_.icpt_hi)
         reg.check_count("Fg4_caption", cells_n.min())
         '''

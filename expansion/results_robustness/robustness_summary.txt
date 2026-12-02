@@ -1,95 +1,95 @@
 Means over 87 asset-years (baseline: main experiment, 10 seeds; variants: 4 seeds)
 variant   reward  collapse%  return%  Sharpe  maxDD% exposure%  agree%
-baseline  RAW          22.4     1.61   -0.25   -4.85      31.4    42.0
-baseline  SCALED       23.0     1.72   -0.26   -4.88      31.9    40.9
-baseline  SHAPED        2.3     0.33   -0.32   -6.17      45.7    76.6
-cost0     RAW          21.0     2.15   -0.16   -4.44      27.4    40.9
-cost0     SCALED       18.4     2.17   -0.12   -4.97      32.6    40.5
-cost0     SHAPED        0.9     1.53   -0.08   -5.69      45.8    77.4
-long      RAW          14.1     1.48   -0.19   -5.16      35.3    42.5
-long      SCALED       14.9     1.42   -0.23   -5.18      32.2    41.3
-long      SHAPED        1.7     0.42   -0.35   -6.14      43.2    74.3
-lr1e4     RAW          23.0     2.25   -0.30   -4.60      31.2    42.2
-lr1e4     SCALED       30.7     3.09    0.14   -4.65      35.7    42.5
-lr1e4     SHAPED        2.0     0.24   -0.38   -6.00      43.2    77.1
-gamma99   RAW          23.0     1.50   -0.15   -4.85      30.5    41.2
-gamma99   SCALED       20.4     1.52   -0.14   -5.16      32.8    40.6
-gamma99   SHAPED        2.3     0.44   -0.31   -6.17      46.7    76.4
+baseline  RAW          22.2     1.63   -0.24   -4.86      31.5    42.1
+baseline  SCALED       23.0     1.70   -0.26   -4.88      31.8    40.8
+baseline  SHAPED        2.3     0.34   -0.32   -6.17      45.7    76.6
+cost0     RAW          20.7     2.15   -0.16   -4.44      27.5    41.0
+cost0     SCALED       17.8     2.19   -0.12   -4.98      32.6    40.6
+cost0     SHAPED        0.9     1.54   -0.08   -5.68      45.8    77.4
+long      RAW          14.1     1.50   -0.19   -5.14      35.2    42.5
+long      SCALED       14.9     1.41   -0.23   -5.16      32.0    41.1
+long      SHAPED        1.7     0.43   -0.35   -6.15      43.2    74.3
+lr1e4     RAW          22.7     2.25   -0.31   -4.61      31.2    42.2
+lr1e4     SCALED       30.5     3.09    0.14   -4.64      35.7    42.5
+lr1e4     SHAPED        2.0     0.23   -0.38   -6.00      43.2    77.1
+gamma99   RAW          23.0     1.51   -0.15   -4.86      30.6    41.2
+gamma99   SCALED       20.4     1.55   -0.13   -5.16      32.9    40.7
+gamma99   SHAPED        2.3     0.40   -0.32   -6.18      46.6    76.3
 
 Paired differences within each variant (asset-year bootstrap CI; Wilcoxon p)
-  baseline  SHAPED-RAW collapsed      -20.11 [ -25.98,  -14.48]  p=0.0000
-  baseline  SHAPED-RAW total_return    -1.28 [  -2.61,   -0.03]  p=0.0626
-  baseline  SHAPED-RAW sharpe_ratio    -0.07 [  -0.28,   +0.14]  p=0.3220
+  baseline  SHAPED-RAW collapsed      -19.89 [ -25.75,  -14.37]  p=0.0000
+  baseline  SHAPED-RAW total_return    -1.29 [  -2.62,   -0.04]  p=0.0596
+  baseline  SHAPED-RAW sharpe_ratio    -0.08 [  -0.28,   +0.13]  p=0.3179
   baseline  SHAPED-RAW max_drawdown    -1.31 [  -2.17,   -0.46]  p=0.0002
-  baseline  SCALED-RAW collapsed       +0.57 [  -2.07,   +3.33]  p=0.8605
-  baseline  SCALED-RAW total_return    +0.11 [  -0.27,   +0.48]  p=0.3579
-  baseline  SCALED-RAW sharpe_ratio    -0.01 [  -0.17,   +0.15]  p=0.8413
-  baseline  SCALED-RAW max_drawdown    -0.03 [  -0.27,   +0.23]  p=0.7845
-  cost0     SHAPED-RAW collapsed      -20.11 [ -26.44,  -14.37]  p=0.0000
-  cost0     SHAPED-RAW total_return    -0.61 [  -1.95,   +0.74]  p=0.5422
-  cost0     SHAPED-RAW sharpe_ratio    +0.08 [  -0.16,   +0.32]  p=0.6446
-  cost0     SHAPED-RAW max_drawdown    -1.25 [  -2.09,   -0.37]  p=0.0002
-  cost0     SCALED-RAW collapsed       -2.59 [  -7.47,   +2.59]  p=0.2657
-  cost0     SCALED-RAW total_return    +0.03 [  -0.58,   +0.58]  p=0.5012
-  cost0     SCALED-RAW sharpe_ratio    +0.04 [  -0.14,   +0.23]  p=0.9738
-  cost0     SCALED-RAW max_drawdown    -0.53 [  -0.88,   -0.18]  p=0.0045
+  baseline  SCALED-RAW collapsed       +0.80 [  -1.95,   +3.68]  p=0.7996
+  baseline  SCALED-RAW total_return    +0.07 [  -0.31,   +0.44]  p=0.5086
+  baseline  SCALED-RAW sharpe_ratio    -0.02 [  -0.18,   +0.13]  p=0.6373
+  baseline  SCALED-RAW max_drawdown    -0.02 [  -0.26,   +0.24]  p=0.8785
+  cost0     SHAPED-RAW collapsed      -19.83 [ -26.15,  -14.08]  p=0.0000
+  cost0     SHAPED-RAW total_return    -0.62 [  -1.95,   +0.74]  p=0.5422
+  cost0     SHAPED-RAW sharpe_ratio    +0.08 [  -0.16,   +0.31]  p=0.6446
+  cost0     SHAPED-RAW max_drawdown    -1.24 [  -2.08,   -0.37]  p=0.0002
+  cost0     SCALED-RAW collapsed       -2.87 [  -7.76,   +2.01]  p=0.1884
+  cost0     SCALED-RAW total_return    +0.04 [  -0.57,   +0.59]  p=0.4264
+  cost0     SCALED-RAW sharpe_ratio    +0.04 [  -0.14,   +0.23]  p=0.9668
+  cost0     SCALED-RAW max_drawdown    -0.54 [  -0.89,   -0.18]  p=0.0040
   long      SHAPED-RAW collapsed      -12.36 [ -17.82,   -7.47]  p=0.0000
-  long      SHAPED-RAW total_return    -1.07 [  -2.39,   +0.18]  p=0.0897
-  long      SHAPED-RAW sharpe_ratio    -0.16 [  -0.39,   +0.07]  p=0.0755
-  long      SHAPED-RAW max_drawdown    -0.98 [  -1.87,   -0.07]  p=0.0067
+  long      SHAPED-RAW total_return    -1.07 [  -2.39,   +0.18]  p=0.0889
+  long      SHAPED-RAW sharpe_ratio    -0.16 [  -0.39,   +0.07]  p=0.0734
+  long      SHAPED-RAW max_drawdown    -1.00 [  -1.89,   -0.08]  p=0.0056
   long      SCALED-RAW collapsed       +0.86 [  -2.59,   +4.31]  p=0.6584
-  long      SCALED-RAW total_return    -0.07 [  -0.51,   +0.39]  p=0.2069
-  long      SCALED-RAW sharpe_ratio    -0.04 [  -0.17,   +0.12]  p=0.2426
-  long      SCALED-RAW max_drawdown    -0.02 [  -0.34,   +0.30]  p=0.9042
-  lr1e4     SHAPED-RAW collapsed      -20.98 [ -27.59,  -14.66]  p=0.0000
-  lr1e4     SHAPED-RAW total_return    -2.01 [  -3.63,   -0.46]  p=0.0182
-  lr1e4     SHAPED-RAW sharpe_ratio    -0.08 [  -0.35,   +0.20]  p=0.2245
-  lr1e4     SHAPED-RAW max_drawdown    -1.40 [  -2.37,   -0.40]  p=0.0005
+  long      SCALED-RAW total_return    -0.09 [  -0.53,   +0.38]  p=0.1883
+  long      SCALED-RAW sharpe_ratio    -0.04 [  -0.18,   +0.11]  p=0.2006
+  long      SCALED-RAW max_drawdown    -0.01 [  -0.33,   +0.30]  p=0.9715
+  lr1e4     SHAPED-RAW collapsed      -20.69 [ -27.02,  -14.08]  p=0.0000
+  lr1e4     SHAPED-RAW total_return    -2.02 [  -3.63,   -0.47]  p=0.0180
+  lr1e4     SHAPED-RAW sharpe_ratio    -0.08 [  -0.35,   +0.21]  p=0.2327
+  lr1e4     SHAPED-RAW max_drawdown    -1.39 [  -2.37,   -0.40]  p=0.0006
   lr1e4     SCALED-RAW collapsed       +7.76 [  +2.30,  +13.51]  p=0.0123
-  lr1e4     SCALED-RAW total_return    +0.83 [  +0.22,   +1.45]  p=0.0190
-  lr1e4     SCALED-RAW sharpe_ratio    +0.44 [  +0.23,   +0.67]  p=0.0001
-  lr1e4     SCALED-RAW max_drawdown    -0.05 [  -0.44,   +0.36]  p=0.2031
+  lr1e4     SCALED-RAW total_return    +0.84 [  +0.23,   +1.46]  p=0.0183
+  lr1e4     SCALED-RAW sharpe_ratio    +0.45 [  +0.24,   +0.68]  p=0.0000
+  lr1e4     SCALED-RAW max_drawdown    -0.03 [  -0.42,   +0.38]  p=0.2592
   gamma99   SHAPED-RAW collapsed      -20.69 [ -27.59,  -14.37]  p=0.0000
-  gamma99   SHAPED-RAW total_return    -1.06 [  -2.55,   +0.37]  p=0.2939
-  gamma99   SHAPED-RAW sharpe_ratio    -0.16 [  -0.38,   +0.07]  p=0.1982
+  gamma99   SHAPED-RAW total_return    -1.12 [  -2.61,   +0.31]  p=0.2693
+  gamma99   SHAPED-RAW sharpe_ratio    -0.17 [  -0.39,   +0.05]  p=0.1770
   gamma99   SHAPED-RAW max_drawdown    -1.32 [  -2.24,   -0.34]  p=0.0008
   gamma99   SCALED-RAW collapsed       -2.59 [  -6.32,   +1.15]  p=0.1779
-  gamma99   SCALED-RAW total_return    +0.02 [  -0.62,   +0.64]  p=0.6143
-  gamma99   SCALED-RAW sharpe_ratio    +0.02 [  -0.14,   +0.16]  p=0.4704
-  gamma99   SCALED-RAW max_drawdown    -0.30 [  -0.60,   -0.01]  p=0.0493
+  gamma99   SCALED-RAW total_return    +0.03 [  -0.62,   +0.66]  p=0.6079
+  gamma99   SCALED-RAW sharpe_ratio    +0.02 [  -0.13,   +0.16]  p=0.4704
+  gamma99   SCALED-RAW max_drawdown    -0.30 [  -0.59,   -0.00]  p=0.0520
 
 Collapse rate: variant minus baseline, same reward (asset-year paired)
-  cost0     RAW       -1.4 [  -5.5,   +2.6]  p=0.5812
-  cost0     SCALED    -4.6 [  -8.6,   -0.7]  p=0.0230
+  cost0     RAW       -1.5 [  -5.6,   +2.5]  p=0.5736
+  cost0     SCALED    -5.2 [  -9.1,   -1.5]  p=0.0090
   cost0     SHAPED    -1.4 [  -2.8,   -0.4]  p=0.0171
-  long      RAW       -8.3 [ -13.7,   -2.9]  p=0.0024
+  long      RAW       -8.1 [ -13.5,   -2.6]  p=0.0033
   long      SCALED    -8.0 [ -13.7,   -2.9]  p=0.0018
   long      SHAPED    -0.6 [  -2.2,   +0.9]  p=0.4452
-  lr1e4     RAW       +0.6 [  -3.8,   +5.2]  p=0.9465
-  lr1e4     SCALED    +7.8 [  +3.2,  +12.5]  p=0.0040
+  lr1e4     RAW       +0.5 [  -3.9,   +5.1]  p=0.9313
+  lr1e4     SCALED    +7.5 [  +2.8,  +12.2]  p=0.0054
   lr1e4     SHAPED    -0.3 [  -2.4,   +1.8]  p=0.8583
-  gamma99   RAW       +0.6 [  -3.7,   +5.0]  p=0.7766
+  gamma99   RAW       +0.8 [  -3.5,   +5.3]  p=0.9153
   gamma99   SCALED    -2.6 [  -5.7,   +0.5]  p=0.0571
   gamma99   SHAPED    +0.0 [  -1.0,   +1.0]  p=0.9324
 
 Collapsed seeds per cell (out of 4) under each variant: cells with 0 / 1-3 / 4
-  cost0     RAW     50 / 33 /  4
+  cost0     RAW     51 / 32 /  4
   cost0     SCALED  56 / 27 /  4
   cost0     SHAPED  85 /  2 /  0
   long      RAW     63 / 19 /  5
   long      SCALED  62 / 21 /  4
   long      SHAPED  84 /  3 /  0
-  lr1e4     RAW     46 / 38 /  3
+  lr1e4     RAW     47 / 37 /  3
   lr1e4     SCALED  42 / 37 /  8
   lr1e4     SHAPED  83 /  3 /  1
   gamma99   RAW     49 / 32 /  6
   gamma99   SCALED  51 / 31 /  5
   gamma99   SHAPED  83 /  4 /  0
 
-cost0: No transaction cost (kappa = 0); 25.1 min, peak VRAM 1573 MiB
+cost0: No transaction cost (kappa = 0); 23.8 min, peak VRAM 1573 MiB
 
-long: Four times as many gradient steps; 34.0 min, peak VRAM 1572 MiB
+long: Four times as many gradient steps; 32.9 min, peak VRAM 1572 MiB
 
 lr1e4: Learning rate 1e-4; 22.9 min, peak VRAM 1572 MiB
 
-gamma99: Discount factor 0.99; 23.3 min, peak VRAM 1572 MiB
+gamma99: Discount factor 0.99; 22.8 min, peak VRAM 1572 MiB
