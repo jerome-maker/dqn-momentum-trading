@@ -133,9 +133,8 @@ CELLS = [
         "取 K2 重播的 `robustness_analyze.py` 亂數流前兩段：摘要表與各變體內的配對差。"
         "訓練耗時與記憶體由 `results_robustness/robustness.log` 讀出。\n\n"
         "## 程式設計邏輯\n\n"
-        "稿件表 4 的主實驗那一列混用了兩條亂數流：總報酬區間與表 2 相同（`analyze.py` 的流），"
-        "最大回撤區間則來自 `robustness_analyze.py` 的流。兩者都能重現，但這個混用在稿件與程式裡都沒有寫明，"
-        "所以登錄為設計推斷。",
+        "稿件表 4 的主實驗那一列，兩個區間都取自圖 3（`analyze.py` 的亂數流），表註寫明了這一點；"
+        "`robustness_analyze.py` 對同一比較另做的拔靴區間略有不同，下一格一併印出供對照。",
         "## Principle\n\n"
         "Every conclusion since I1 rests on one set of hyperparameters. K2 has already used the robustness "
         "experiment for collapse; here the same four variants answer the performance question: under another "
@@ -150,10 +149,9 @@ CELLS = [
         "the paired differences within each variant. Run time and memory come from "
         "`results_robustness/robustness.log`.\n\n"
         "## Program logic\n\n"
-        "The main-experiment row of manuscript Table 4 mixes two random streams: its total-return interval is the "
-        "one in Table 2 (the `analyze.py` stream), while its maximum-drawdown interval comes from the "
-        "`robustness_analyze.py` stream. Both reproduce, but the mix is stated neither in the manuscript nor in "
-        "the code, so the register marks it as design inferred."
+        "In the main-experiment row of manuscript Table 4 both intervals are those of Fig. 3 (the `analyze.py` "
+        "stream), as the table note says; the bootstrap that `robustness_analyze.py` runs for the same comparison "
+        "gives slightly different intervals, which the next cell prints for comparison."
     ),
     code(
         r'''
@@ -165,8 +163,9 @@ CELLS = [
         reg.check_count("Rb_agents_total", len(ag_rb))
         stamps = pd.to_datetime(["2026-" + s for s in re.findall(r"^\[(\d\d-\d\d \d\d:\d\d:\d\d)\]", rblog, re.M)])
         wall = (stamps.max() - stamps.min()).total_seconds() / 60
-        reg.check("Rb_minutes", sum(m_ for _, m_, _ in rb_runs),
-                  note=f"sum of the four logged run times; wall clock from the first to the last log line {wall:.1f} min")
+        print(f"sum of the four logged run times {sum(m_ for _, m_, _ in rb_runs):.1f} min; "
+              f"wall clock from the first to the last log line {wall:.1f} min")
+        reg.check("Rb_minutes", sum(m_ for _, m_, _ in rb_runs))
         reg.check_count("Rb_peak", max(p_ for _, _, p_ in rb_runs))
 
         tab4 = pd.DataFrame({v: {"coll_raw": rb_summ.loc[(v, "RAW"), "collapse"], "coll_scaled": rb_summ.loc[(v, "SCALED"), "collapse"],
@@ -178,16 +177,12 @@ CELLS = [
                                  "mdd_lo": rb_pair.loc[(v, "SHAPED-RAW", "max_drawdown"), "lo"],
                                  "mdd_hi": rb_pair.loc[(v, "SHAPED-RAW", "max_drawdown"), "hi"]} for v in VAR5}).T
         print(tab4.round(2))
-        NOTE_T4 = {"ret": "design inferred: the baseline total-return interval is the analyze.py stream (Table 2), "
-                          "not the robustness stream, which gives [{:.2f}, {:.2f}]",
-                   "mdd": "design inferred: the baseline max-drawdown interval is the robustness_analyze.py stream"}
+        # the baseline row takes its intervals from Fig. 3 (the analyze.py stream), as the caption of Table 4 says
+        fig3 = {"ret_lo": sh_ret.lo * 100, "ret_hi": sh_ret.hi * 100, "mdd_lo": sh_dd.lo * 100, "mdd_hi": sh_dd.hi * 100}
         for v in VAR5:
             for c in tab4.columns:
-                if v == "baseline" and c in ("ret_lo", "ret_hi"):
-                    val = sh_ret.lo * 100 if c == "ret_lo" else sh_ret.hi * 100
-                    reg.check(f"T4_{v}_{c}", val, note=NOTE_T4["ret"].format(tab4.loc[v, "ret_lo"], tab4.loc[v, "ret_hi"]))
-                elif v == "baseline" and c in ("mdd_lo", "mdd_hi"):
-                    reg.check(f"T4_{v}_{c}", tab4.loc[v, c], note=NOTE_T4["mdd"])
+                if v == "baseline" and c in fig3:
+                    reg.check(f"T4_{v}_{c}", fig3[c])
                 else:
                     reg.check(f"T4_{v}_{c}", tab4.loc[v, c])
         '''
@@ -218,9 +213,14 @@ CELLS = [
         print("SCALED minus RAW within each variant:\n", sc_tab)
         excl = {v: [k for k in ["collapsed", "total_return", "sharpe_ratio", "max_drawdown"]
                     if not (P_(v, "SCALED-RAW", k).lo <= 0 <= P_(v, "SCALED-RAW", k).hi)] for v in VARIANTS}
-        like_raw = [v for v in VARIANTS if not excl[v]]
-        reg.check_text("Rb_scaled_three", len(like_raw) == 3,
+        # Sec. 5.7: in three variants collapse, return and Sharpe stay close to RAW (every interval includes zero)
+        like_raw = [v for v in VARIANTS if not set(excl[v]) & {"collapsed", "total_return", "sharpe_ratio"}]
+        reg.check_text("Rb_scaled_three", sorted(like_raw) == ["cost0", "gamma99", "long"],
                        detail="intervals excluding zero: " + "; ".join(f"{v}: {', '.join(k) or 'none'}" for v, k in excl.items()))
+        for v, key in [("cost0", "cost0"), ("gamma99", "g99")]:
+            r_ = P_(v, "SCALED-RAW", "max_drawdown")
+            reg.check(f"Rb_sc_{key}_dd", r_["mean"]); reg.check(f"Rb_sc_{key}_dd_lo", r_.lo); reg.check(f"Rb_sc_{key}_dd_hi", r_.hi)
+        reg.check_count("Rb_sc_five", sum(len(k) for k in excl.values()))
         reg.check_count("Rb_16", sum(1 for v in VARIANTS for _ in ["collapsed", "total_return", "sharpe_ratio", "max_drawdown"]))
         lr = lambda k: P_("lr1e4", "SCALED-RAW", k)
         reg.check("Rb_lr_coll_scaled", rb_summ.loc[("lr1e4", "SCALED"), "collapse"])
@@ -234,26 +234,34 @@ CELLS = [
         '''
     ),
     bi(
-        "最後兩項主張沒有對應的研究輸出。「塑形對崩潰的效果與尺度無關」需要 SHAPED 減 SCALED 的崩潰率區間，"
-        "穩健性程式只算了各自減 RAW；下一格以新的亂數 `default_rng(0)` 在五個設定下各做一次資產-年度拔靴。"
+        "最後兩項主張。「塑形對崩潰的效果與尺度無關」需要 SHAPED 減 SCALED 的崩潰率區間：穩健性主程式只算了各自減 RAW，"
+        "這個比較由 `expansion/shaped_vs_scaled.py` 計算（五個設定依序各做一次資產-年度拔靴，亂數 `default_rng(20261205)`）。"
+        "下一格重播同一條亂數串流，並和它寫出的 `shaped_vs_scaled.csv` 比對。"
         "「以年度重抽不改變結論」則對照 K3 的年度群集結果。",
-        "The last two claims have no matching research output. \"Shaping's effect on collapse does not depend on "
-        "scale\" needs an interval for SHAPED minus SCALED collapse, while the robustness code computed each minus "
-        "RAW only; the next cell runs one asset-year bootstrap per setting with a fresh `default_rng(0)`. \"Year "
-        "resampling changes no conclusion\" is checked against the year-cluster results of K3."
+        "The last two claims. \"Shaping's effect on collapse does not depend on scale\" needs an interval for SHAPED "
+        "minus SCALED collapse: the main robustness script computed each minus RAW only, and this comparison is "
+        "computed by `expansion/shaped_vs_scaled.py` (one asset-year bootstrap per setting, in order, with "
+        "`default_rng(20261205)`). The next cell replays the same random stream and compares it with the "
+        "`shaped_vs_scaled.csv` it writes. \"Year resampling changes no conclusion\" is checked against the "
+        "year-cluster results of K3."
     ),
     code(
         r'''
-        rng_new = np.random.default_rng(0)
+        rng_svs = np.random.default_rng(20261205)
         svs = {}
         for v in VAR5:
             w_ = fm_rb[fm_rb.variant == v].pivot(index="fold", columns="mode", values="collapsed")
             d = ((w_["momentum_shaped"] - w_["raw_scaled"]) * 100).values
-            b = d[rng_new.integers(0, len(d), (5000, len(d)))].mean(1)
+            b = d[rng_svs.integers(0, len(d), (5000, len(d)))].mean(1)
             svs[v] = (d.mean(), *np.percentile(b, [2.5, 97.5]))
-        print({v: tuple(round(x, 1) for x in t) for v, t in svs.items()})
-        reg.check_text("Rb_shaped_vs_scale", all(t[2] < 0 for t in svs.values()),
-                       note="design inferred: no research output; fresh asset-year bootstrap with default_rng(0)")
+        svs = pd.DataFrame(svs, index=["mean", "lo", "hi"]).T
+        ref_svs = pd.read_csv(EXP / "results_robustness" / "shaped_vs_scaled.csv").set_index("variant")
+        print(svs.round(2))
+        print("max |notebook - shaped_vs_scaled.csv|:",
+              np.abs(svs.values - ref_svs.loc[svs.index, ["mean_diff", "ci_lo", "ci_hi"]].values).max())
+        reg.check_text("Rb_shaped_vs_scale", (svs.hi < 0).all())
+        reg.check("Rb_svs_min", -svs["mean"].max())
+        reg.check("Rb_svs_max", -svs["mean"].min())
         yr_ok = yc.loc[("SHAPED", "collapsed"), "hi"] < 0 and yc.loc[("MOM", "collapsed"), "hi"] < 0 and mech.loc["SHAPED", "slope_lo"] > 0
         reg.check_text("Rb_year_cluster", yr_ok,
                        detail=f"SHAPED collapse hi {yc.loc[('SHAPED', 'collapsed'), 'hi']:.1f}, MOM collapse hi "

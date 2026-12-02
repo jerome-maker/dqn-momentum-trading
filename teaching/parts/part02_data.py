@@ -83,11 +83,11 @@ CELLS = [
     bi(
         "### 0050 的分割還原缺陷\n\n"
         "下一格印出 2014-01-02 前後的收盤價與成交量、2009 年超過 ±7% 的日報酬，以及清理後（2014-01-02 起）仍超過當時漲跌幅限制的日子。"
-        "「成交量約放大四倍」的比率取決於比較窗口的長短，所以下一格把幾種窗口都列出來。",
+        "成交量的倍數取決於比較窗口的長短，所以下一格把幾種窗口都列出來。",
         "### The 0050.TW split-adjustment defect\n\n"
         "The next cell prints the close and volume around 2 January 2014, the 2009 daily moves beyond +-7%, and any "
-        "day after cleaning (from 2014-01-02) that still exceeds the limit in force at the time. The \"roughly "
-        "fourfold\" volume ratio depends on the comparison window, so the cell lists several windows."
+        "day after cleaning (from 2014-01-02) that still exceeds the limit in force at the time. The volume "
+        "ratio depends on the comparison window, so the cell lists several windows."
     ),
     code(
         r'''
@@ -122,47 +122,113 @@ CELLS = [
     ),
     bi(
         "### 重現檢查\n\n"
-        "幾個需要說明的地方：\n\n"
-        "- 稿件說六條序列下載自 2004-01-02（GLD 自上市日起），但 0050 在 Yahoo 的資料從 2009-01-02 才開始，稿件沒有交代。\n"
-        "- 「2009 年有十一筆超過 ±7% 的日報酬」：依字面規則（$\\lvert r_t \\rvert > 0.07$）數到的筆數印在上一格。\n"
-        "- 「2014-01-02 以後沒有任何日報酬突破漲跌幅限制」：上一格以當日適用的限制檢查。\n"
-        "- 「其他五檔的最大日變動都落在 2008 年 10 月」：逐檔檢查最大日變動的月份。",
+        "- 起始日：稿件說四檔 ETF 自 2004-01-02、GLD 自上市日（2004-11-18）起，0050 在 Yahoo 的資料自 2009-01-02 起。\n"
+        "- 「2009 年有十三筆超過 ±7% 的日報酬」：依字面規則（$\\lvert r_t \\rvert > 0.07$）數到的筆數印在上一格。\n"
+        "- 成交量：稿件寫的是 2014-01-02 之後 250 個交易日的平均成交量相對於之前 250 個交易日的倍數；上一格也列出其他窗口供對照。\n"
+        "- 「2014-01-02 以後，除了一個除息日，沒有日報酬突破當日適用的漲跌幅」：上一格以當日適用的限制檢查；"
+        "那個除息日在下一段與證交所資料核對。\n"
+        "- 「其他五檔中，四檔的最大日變動落在 2008 年 10 月，GLD 落在 2008 年 9 月」：逐檔檢查。",
         "### Reproduction checks\n\n"
-        "Points that need a word:\n\n"
-        "- The manuscript says the series were downloaded from 2 January 2004 (GLD from inception), but Yahoo's "
-        "0050.TW series starts only on 2 January 2009, which the manuscript does not say.\n"
-        "- \"2009 contains eleven daily moves beyond +-7%\": the count under the literal rule "
+        "- Start dates: the manuscript says four ETFs start on 2 January 2004, GLD at its inception (18 November "
+        "2004), and Yahoo's 0050.TW series on 2 January 2009.\n"
+        "- \"2009 contains thirteen daily moves beyond +-7%\": the count under the literal rule "
         "($\\lvert r_t \\rvert > 0.07$) is printed in the cell above.\n"
-        "- \"After 2 January 2014 no daily move breaches the price limit\": the cell above checks each day against "
-        "the limit in force on that day.\n"
-        "- \"The other five series have their largest daily moves in October 2008\": checked file by file."
+        "- Volume: the manuscript gives the mean volume over the 250 trading days after 2 January 2014 relative to "
+        "the 250 days before; the cell above also lists other windows for comparison.\n"
+        "- \"After 2 January 2014, apart from one ex-dividend date, no daily move breaches the price limit in "
+        "force\": the cell above checks each day against that day's limit; the ex-dividend date is checked "
+        "against exchange data in the next section.\n"
+        "- \"Four of the other five series have their largest daily move in October 2008, GLD in September "
+        "2008\": checked file by file."
     ),
     code(
         r'''
         reg.check_count("D_n_etfs", len(TICKERS))
         reg.check_count("A_n_etfs", len(TICKERS))
         firsts = {tk: str(raw[tk].index[0].date()) for tk in TICKERS}
-        reg.check_text("D_first", all(firsts[tk] == "2004-01-02" for tk in ["SPY", "EWA", "EZA", "EWJ"]),
-                       note=f"0050.TW starts {firsts['0050.TW']} (Yahoo), not stated in the manuscript")
+        reg.check_text("D_first", all(firsts[tk] == "2004-01-02" for tk in ["SPY", "EWA", "EZA", "EWJ"])
+                       and firsts["0050.TW"] == "2009-01-02", detail=str(firsts))
         reg.check_text("D_last", all(str(raw[tk].index[-1].date()) == "2026-06-22" for tk in TICKERS))
         reg.check_text("D_gld_first", firsts["GLD"] == "2004-11-18")
         reg.check_text("D_split_date", str(r_tw.abs().idxmax().date()) == "2014-01-02",
                        detail="largest absolute 0050.TW return in the raw file")
         reg.check("D_price_before", tw.Close.iloc[i - 1])
         reg.check("D_price_after", tw.Close.iloc[i])
-        reg.check_text("D_volume_x4", 3 <= vol_ratio["250d mean"] <= 5,
-                       note="design inferred: ratio depends on the window -- "
-                            + ", ".join(f"{k} {v:.1f}" for k, v in vol_ratio.items()))
+        reg.check("D_volume_x4", vol_ratio["250d mean"])
         reg.check_count("D_2009_moves", len(big09))
         reg.check_count("D_0050_days", len(panel["0050.TW"]))
-        reg.check_text("D_0050_clean", len(breach) == 0,
-                       detail="; ".join(f"{d.date()} {x:+.2%}" for d, x in breach.items()) or "none")
         others = aud.loc[["SPY", "EWA", "EZA", "EWJ", "GLD"]]
         reg.check_text("D_others_clean", (others.dup_dates == 0).all() and (others.max_gap_days <= 5).all()
                        and (others.nonpos == 0).all())
         months = {tk: str(d)[:7] for tk, d in others.date_of_max.items()}
-        reg.check_text("D_oct2008", all(m == "2008-10" for m in months.values()),
+        reg.check_text("D_oct2008", months == {"SPY": "2008-10", "EWA": "2008-10", "EZA": "2008-10", "EWJ": "2008-10",
+                                              "GLD": "2008-09"},
                        detail=", ".join(f"{k} {v}" for k, v in months.items()))
+        '''
+    ),
+    bi(
+        "### 與證交所資料核對：除息日與交易日曆\n\n"
+        "還原價格把配息加回去，所以除息日的還原報酬應等於含息報酬："
+        f"$r^{{\\mathrm{{tot}}}}_t = (P_t + D_t) / P_{{t-1}} - 1$，其中 $P$ 是證交所未還原收盤價、$D$ 是每單位現金股利。"
+        "`expansion/data_audit_twse.py` 從證交所開放資料（政府資料開放授權）下載 0050 的每日收盤價與除權息紀錄，"
+        "寫成兩個小檔：除息日表 `twse_0050_exdividend.csv` 與交易日清單 `twse_0050_sessions.csv`。"
+        "下一格把它們和 Yahoo 檔比對：逐一除息日比較還原報酬與含息報酬，再比較兩邊的交易日。"
+        "證交所的數字來自這兩個存檔，沒有在筆記本裡重新下載（證交所會限制自動化請求的頻率）。",
+        "### Checking against the Taiwan Stock Exchange: ex-dividend dates and the trading calendar\n\n"
+        "An adjusted price adds the dividend back, so on an ex-dividend date the adjusted return should equal the "
+        "dividend-inclusive return "
+        f"$r^{{\\mathrm{{tot}}}}_t = (P_t + D_t) / P_{{t-1}} - 1$, where $P$ is the exchange's unadjusted close and $D$ "
+        "the cash dividend per unit. `expansion/data_audit_twse.py` downloads 0050's daily closes and ex-rights "
+        "records from TWSE open data (Open Government Data License) and writes two small files: the ex-dividend "
+        "table `twse_0050_exdividend.csv` and the list of sessions `twse_0050_sessions.csv`. The next cell compares "
+        "them with the Yahoo file: the adjusted return against the dividend-inclusive return on each ex-dividend "
+        "date, and the two sets of trading dates. The exchange's figures come from these two stored files and are "
+        "not downloaded again in the notebook (TWSE throttles automated requests)."
+    ),
+    code(
+        r'''
+        ex = pd.read_csv(EXP / "data" / "twse_0050_exdividend.csv", parse_dates=["date"]).set_index("date")
+        sessions = pd.DatetimeIndex(pd.read_csv(EXP / "data" / "twse_0050_sessions.csv", parse_dates=["date"]).date)
+        ex["yahoo_return"] = r_tw.reindex(ex.index)
+        ex["gap"] = ex.yahoo_return - ex.total_return
+        print(ex.round(4).to_string())
+        ok_ex = ex.gap.abs() <= 0.001
+        brk = ex.index[~ok_ex]
+        print("\nex-dividend dates matching within 0.1 pp:", int(ok_ex.sum()), "of", len(ex), "| break:", list(brk.date))
+
+        yd = panel["0050.TW"].index
+        extra, missing = yd.difference(sessions), sessions.difference(yd)
+        print("Yahoo days without a TWSE session:", len(extra), list(extra.date))
+        print("  their returns:", r_tw.reindex(extra).round(6).unique())
+        print("TWSE sessions missing in Yahoo:", len(missing), [f"{d.date()} {d.day_name()[:3]}" for d in missing])
+
+        fd = pd.read_csv(EXP / "data" / "fold_definitions.csv", parse_dates=["train_start", "train_end", "test_start", "test_end"])
+        f50 = fd[fd.ticker == "0050.TW"]
+        d0 = pd.Timestamp("2014-10-24")
+        in_train = f50[(f50.train_start <= d0) & (f50.train_end >= d0)].year.tolist()
+        in_test = f50[(f50.test_start <= d0) & (f50.test_end >= d0)].year.tolist()
+        halt = extra[extra.year == 2025]
+        print("2014-10-24 lies in training windows of", in_train, "and test windows of", in_test,
+              "| 2025 flat days:", list(halt.date))
+        '''
+    ),
+    code(
+        r'''
+        reg.check_count("D_exdiv_n", len(ex))
+        reg.check_count("D_exdiv_match", int(ok_ex.sum()))
+        reg.check("D_1024_yahoo", ex.loc[d0, "yahoo_return"] * 100)
+        reg.check("D_1024_total", ex.loc[d0, "total_return"] * 100)
+        reg.check_text("D_0050_clean", list(breach.index) == [d0],
+                       detail="; ".join(f"{d.date()} {x:+.2%}" for d, x in breach.items()) or "none")
+        reg.check_text("D_break_one_fold", in_train == [2019] and not in_test)
+        reg.check_count("D_flat_days", len(extra))
+        reg.check_text("D_flat_zero", bool((r_tw.reindex(extra) == 0).all()))
+        reg.check_count("D_halt_days", len(halt))
+        reg.check_text("D_halt_test", len(halt) > 0 and all(
+            ((f50.test_start <= d) & (f50.test_end >= d) & (f50.year == 2025)).any() for d in halt))
+        reg.check_count("D_missing_sessions", len(missing))
+        reg.check_text("D_missing_sat", (missing.dayofweek == 5).sum() > len(missing) / 2,
+                       detail=f"{(missing.dayofweek == 5).sum()} of {len(missing)} are Saturdays")
         '''
     ),
     # ------------------------------------------------------------------ F2

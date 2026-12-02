@@ -62,6 +62,8 @@ python sharpe_zero_rf.py      # Sharpe ratio with a zero risk-free rate
 python robustness.py          # RAW, SCALED, SHAPED under kappa = 0, 4x steps, lr 1e-4, gamma 0.99
                               # (4 seeds per cell, 4,176 agents, ~105 min on a GTX 1060)
 python robustness_analyze.py  # tables in results_robustness/
+python shaped_vs_scaled.py    # momentum-shaped minus scale-matched collapse in each of the five settings
+python trading_only.py        # supplementary comparison among agents that traded (Section 5.3)
 ```
 
 One result of the robustness run qualifies the scale-control finding: with a learning
@@ -124,6 +126,14 @@ Data cleaning: in the source series for 0050.TW, the adjustment for the fund's 2
 four-for-one split is applied only from 2014-01-02, and 2009 contains moves beyond
 Taiwan's ±7% price limit. 0050.TW is therefore used only from 2014-01-02
 (`data/data_quality_report.csv`).
+
+`data_audit_twse.py` checks that period against the Taiwan Stock Exchange's unadjusted closes and ex-dividend records
+(TWSE open data; derived files `data/twse_0050_exdividend.csv` and `data/twse_0050_sessions.csv`). The adjusted series
+matches the dividend-inclusive return to within 0.1 percentage points on 21 of the 22 ex-dividend dates; on
+2014-10-24 it rises 7.1% where the dividend-inclusive return is −0.7%. That day lies only in the training window of
+the 0050.TW 2019 asset-year and is left in place. The series also repeats the previous price on 11 days without a
+session (typhoon closures; the June 2025 split halt, in the 2025 test year) and omits 11 sessions, mostly Saturday
+make-up days; neither changes cumulative returns.
 
 Included derived data and results:
 

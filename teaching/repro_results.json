@@ -19,12 +19,12 @@
  },
  {
   "id": "D_first",
-  "location": "Sec. 4.1: window starts 2 January 2004",
+  "location": "Sec. 4.1: window starts 2 January 2004; 0050.TW's Yahoo series starts 2 January 2009",
   "kind": "text",
-  "reported": "2004-01-02",
+  "reported": "2004-01-02; 0050.TW 2009-01-02",
   "computed": true,
-  "status": "reproduced_note",
-  "detail": "0050.TW starts 2009-01-02 (Yahoo), not stated in the manuscript"
+  "status": "reproduced",
+  "detail": "{'0050.TW': '2009-01-02', 'SPY': '2004-01-02', 'EWA': '2004-01-02', 'EZA': '2004-01-02', 'EWJ': '2004-01-02', 'GLD': '2004-11-18'}"
  },
  {
   "id": "D_last",
@@ -73,39 +73,30 @@
  },
  {
   "id": "D_volume_x4",
-  "location": "Sec. 4.1: volume rises roughly fourfold",
-  "kind": "text",
-  "reported": "volume ratio between 3 and 5",
-  "computed": true,
-  "status": "reproduced_note",
-  "detail": "design inferred: ratio depends on the window -- 5d mean 4.9, 20d mean 7.0, 60d mean 6.0, 250d mean 3.9"
+  "location": "Sec. 4.1: mean volume over the 250 days after 2 January 2014 is 3.9 times that over the 250 days before",
+  "kind": "value",
+  "reported": "3.9",
+  "computed": "3.9",
+  "status": "reproduced",
+  "detail": ""
  },
  {
   "id": "D_2009_moves",
-  "location": "Sec. 4.1: 2009 contains eleven daily moves beyond +-7%",
+  "location": "Sec. 4.1: 2009 contains thirteen daily moves beyond +-7%",
   "kind": "count",
-  "reported": "11",
+  "reported": "13",
   "computed": 13,
-  "status": "differs",
+  "status": "reproduced",
   "detail": ""
  },
  {
   "id": "D_0050_days",
-  "location": "Sec. 4.1: 0050.TW from 2014 has 3,035 trading days",
+  "location": "Sec. 4.1: 3,035 daily observations from 2 January 2014",
   "kind": "count",
   "reported": "3035",
   "computed": 3035,
   "status": "reproduced",
   "detail": ""
- },
- {
-  "id": "D_0050_clean",
-  "location": "Sec. 4.1: after 2014-01-02 no daily move breaches the price limit",
-  "kind": "text",
-  "reported": "max |ret| <= 0.07",
-  "computed": false,
-  "status": "differs",
-  "detail": "2014-10-24 +7.14%"
  },
  {
   "id": "D_others_clean",
@@ -118,12 +109,120 @@
  },
  {
   "id": "D_oct2008",
-  "location": "Sec. 4.1: their largest daily moves fall in October 2008",
+  "location": "Sec. 4.1: largest daily moves fall in October 2008, GLD's in September 2008",
   "kind": "text",
-  "reported": "all five in 2008-10",
-  "computed": false,
-  "status": "differs",
+  "reported": "SPY, EWA, EZA, EWJ 2008-10; GLD 2008-09",
+  "computed": true,
+  "status": "reproduced",
   "detail": "SPY 2008-10, EWA 2008-10, EZA 2008-10, EWJ 2008-10, GLD 2008-09"
+ },
+ {
+  "id": "D_exdiv_n",
+  "location": "Sec. 4.1: 22 ex-dividend dates",
+  "kind": "count",
+  "reported": "22",
+  "computed": 22,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "D_exdiv_match",
+  "location": "Sec. 4.1: adjusted return matches dividend-inclusive return within 0.1 pp on 21 of the 22",
+  "kind": "count",
+  "reported": "21",
+  "computed": 21,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "D_1024_yahoo",
+  "location": "Sec. 4.1: on 24 October 2014 the adjusted series rises 7.1%",
+  "kind": "value",
+  "reported": "7.1",
+  "computed": "7.1",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "D_1024_total",
+  "location": "Sec. 4.1: dividend-inclusive return -0.7%",
+  "kind": "value",
+  "reported": "-0.7",
+  "computed": "-0.7",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "D_0050_clean",
+  "location": "Sec. 4.1: 24 October 2014 is the only daily move after 2 January 2014 beyond the price limit then in force",
+  "kind": "text",
+  "reported": "only breach: 2014-10-24",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "2014-10-24 +7.14%"
+ },
+ {
+  "id": "D_break_one_fold",
+  "location": "Sec. 4.1: the break lies in the training window of a single asset-year (0050.TW, 2019)",
+  "kind": "text",
+  "reported": "train window of 0050.TW 2019 only; no test window",
+  "computed": true,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "D_flat_days",
+  "location": "Sec. 4.1: repeats the previous price on 11 days without a session",
+  "kind": "count",
+  "reported": "11",
+  "computed": 11,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "D_flat_zero",
+  "location": "Sec. 4.1: those days repeat the previous price (zero return)",
+  "kind": "text",
+  "reported": "all returns zero",
+  "computed": true,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "D_halt_days",
+  "location": "Sec. 4.1: the five-day trading halt for the 2025 split",
+  "kind": "count",
+  "reported": "5",
+  "computed": 5,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "D_halt_test",
+  "location": "Sec. 4.1: the halt falls in the 2025 test year",
+  "kind": "text",
+  "reported": "all halt days in the 0050.TW 2025 test window",
+  "computed": true,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "D_missing_sessions",
+  "location": "Sec. 4.1: omits 11 sessions",
+  "kind": "count",
+  "reported": "11",
+  "computed": 11,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "D_missing_sat",
+  "location": "Sec. 4.1: mostly Saturday make-up days",
+  "kind": "text",
+  "reported": "more than half are Saturdays",
+  "computed": true,
+  "status": "reproduced",
+  "detail": "9 of 11 are Saturdays"
  },
  {
   "id": "W_n",
@@ -235,12 +334,12 @@
  },
  {
   "id": "Q_env_exact",
-  "location": "Sec. 4.4: states, values and termination flags agree exactly; rewards within 1e-12",
+  "location": "Sec. 4.4: under RAW, SHAPED and DSR, states, values and termination flags agree exactly; rewards within 1e-12",
   "kind": "text",
   "reported": "max diffs 0 / 0 / 0 / <=1e-12",
   "computed": true,
-  "status": "reproduced_note",
-  "detail": "validated for RAW, SHAPED and DSR only; the original environment has no SCALED, MOM, DD or PBRS reward. Differences are exactly 0 for the CPU environment used in training"
+  "status": "reproduced",
+  "detail": "RAW, SHAPED and DSR, the rewards the original environment shares with the study; differences are exactly 0 for the CPU environment used in training"
  },
  {
   "id": "M_kappa",
@@ -325,12 +424,12 @@
  },
  {
   "id": "Q_hparams",
-  "location": "Sec. 4.3: network and training hyperparameters",
+  "location": "Sec. 4.3 and Algorithm 1: network and training hyperparameters; epsilon decays while above 0.01",
   "kind": "text",
   "reported": "engine.py matches Sec. 4.3",
   "computed": true,
-  "status": "reproduced_note",
-  "detail": "epsilon floor: the code stops decaying once eps <= 0.01, ending at 0.00999, not exactly 0.01 as max(0.01, .) in Algorithm 1; immaterial"
+  "status": "reproduced",
+  "detail": "decay applied while eps > 0.01; final eps 0.00999"
  },
  {
   "id": "Q_batched_equiv",
@@ -514,11 +613,11 @@
  },
  {
   "id": "M_exposure_half",
-  "location": "Sec. 3.1: exposure never exceeds about half of the portfolio",
+  "location": "Sec. 3.1: a position starts at about half of the portfolio; its share never exceeds two-thirds in the test years",
   "kind": "text",
-  "reported": "max asset share over all test replays <= 0.6",
-  "computed": false,
-  "status": "differs",
+  "reported": "max asset share over all test replays < 2/3",
+  "computed": true,
+  "status": "reproduced",
   "detail": "largest share of the portfolio in the asset on any test day: 0.651"
  },
  {
@@ -1737,6 +1836,24 @@
   "detail": "Holm p = 1.37e-09"
  },
  {
+  "id": "K_shaped_coll_n",
+  "location": "Sec. 5.4: 20 of the 870 momentum-shaped agents collapse",
+  "kind": "count",
+  "reported": "20",
+  "computed": 20,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "K_shaped_n",
+  "location": "Sec. 5.4: of the 870 momentum-shaped agents",
+  "kind": "count",
+  "reported": "870",
+  "computed": 870,
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
   "id": "Dc_fifth",
   "location": "Sec. 6: affects more than a fifth of raw-return agents",
   "kind": "text",
@@ -2444,26 +2561,26 @@
   "kind": "value",
   "reported": "0.57",
   "computed": "0.57",
-  "status": "reproduced_note",
-  "detail": "design inferred: per asset-year mean over non-collapsed seeds, paired over asset-years where both rewards have a trading seed; no script in the repository"
+  "status": "reproduced",
+  "detail": ""
  },
  {
   "id": "P_tr_dsr_lo",
   "location": "Sec. 5.3: CI 0.36",
   "kind": "value",
   "reported": "0.36",
-  "computed": "-",
-  "status": "not_verifiable",
-  "detail": "the script and random seed behind the trading-only intervals are not in the repository"
+  "computed": "0.36",
+  "status": "reproduced",
+  "detail": ""
  },
  {
   "id": "P_tr_dsr_hi",
   "location": "Sec. 5.3: CI 0.79",
   "kind": "value",
   "reported": "0.79",
-  "computed": "-",
-  "status": "not_verifiable",
-  "detail": "the script and random seed behind the trading-only intervals are not in the repository"
+  "computed": "0.79",
+  "status": "reproduced",
+  "detail": ""
  },
  {
   "id": "P_tr_dd",
@@ -2471,26 +2588,26 @@
   "kind": "value",
   "reported": "0.44",
   "computed": "0.44",
-  "status": "reproduced_note",
-  "detail": "design inferred: per asset-year mean over non-collapsed seeds, paired over asset-years where both rewards have a trading seed; no script in the repository"
+  "status": "reproduced",
+  "detail": ""
  },
  {
   "id": "P_tr_dd_lo",
   "location": "Sec. 5.3: CI 0.19",
   "kind": "value",
-  "reported": "0.19",
-  "computed": "-",
-  "status": "not_verifiable",
-  "detail": "the script and random seed behind the trading-only intervals are not in the repository"
+  "reported": "0.18",
+  "computed": "0.18",
+  "status": "reproduced",
+  "detail": ""
  },
  {
   "id": "P_tr_dd_hi",
   "location": "Sec. 5.3: CI 0.71",
   "kind": "value",
-  "reported": "0.71",
-  "computed": "-",
-  "status": "not_verifiable",
-  "detail": "the script and random seed behind the trading-only intervals are not in the repository"
+  "reported": "0.72",
+  "computed": "0.72",
+  "status": "reproduced",
+  "detail": ""
  },
  {
   "id": "P_tr_shaped",
@@ -2498,26 +2615,26 @@
   "kind": "value",
   "reported": "-1.5",
   "computed": "-1.5",
-  "status": "reproduced_note",
-  "detail": "design inferred: per asset-year mean over non-collapsed seeds, paired over asset-years where both rewards have a trading seed; no script in the repository"
+  "status": "reproduced",
+  "detail": ""
  },
  {
   "id": "P_tr_shaped_lo",
   "location": "Sec. 5.3: CI -2.9",
   "kind": "value",
   "reported": "-2.9",
-  "computed": "-",
-  "status": "not_verifiable",
-  "detail": "the script and random seed behind the trading-only intervals are not in the repository"
+  "computed": "-2.9",
+  "status": "reproduced",
+  "detail": ""
  },
  {
   "id": "P_tr_shaped_hi",
   "location": "Sec. 5.3: CI -0.2",
   "kind": "value",
   "reported": "-0.2",
-  "computed": "-",
-  "status": "not_verifiable",
-  "detail": "the script and random seed behind the trading-only intervals are not in the repository"
+  "computed": "-0.2",
+  "status": "reproduced",
+  "detail": ""
  },
  {
   "id": "K_expo_shaped",
@@ -3241,12 +3358,12 @@
  },
  {
   "id": "Rb_minutes",
-  "location": "Sec. 5.7: 103 minutes",
+  "location": "Sec. 5.7: 105 minutes",
   "kind": "count",
-  "reported": "103",
+  "reported": "105",
   "computed": "105",
-  "status": "differs",
-  "detail": "|diff|=2.3 > tol=0.5; sum of the four logged run times; wall clock from the first to the last log line 105.3 min"
+  "status": "reproduced",
+  "detail": ""
  },
  {
   "id": "Rb_peak",
@@ -3299,8 +3416,8 @@
   "kind": "value",
   "reported": "-2.58",
   "computed": "-2.58",
-  "status": "reproduced_note",
-  "detail": "design inferred: the baseline total-return interval is the analyze.py stream (Table 2), not the robustness stream, which gives [-2.61, -0.03]"
+  "status": "reproduced",
+  "detail": ""
  },
  {
   "id": "T4_baseline_ret_hi",
@@ -3308,8 +3425,8 @@
   "kind": "value",
   "reported": "-0.05",
   "computed": "-0.05",
-  "status": "reproduced_note",
-  "detail": "design inferred: the baseline total-return interval is the analyze.py stream (Table 2), not the robustness stream, which gives [-2.61, -0.03]"
+  "status": "reproduced",
+  "detail": ""
  },
  {
   "id": "T4_baseline_mdd",
@@ -3324,19 +3441,19 @@
   "id": "T4_baseline_mdd_lo",
   "location": "Table 4, baseline, mdd_lo",
   "kind": "value",
-  "reported": "-2.17",
-  "computed": "-2.17",
-  "status": "reproduced_note",
-  "detail": "design inferred: the baseline max-drawdown interval is the robustness_analyze.py stream"
+  "reported": "-2.13",
+  "computed": "-2.13",
+  "status": "reproduced",
+  "detail": ""
  },
  {
   "id": "T4_baseline_mdd_hi",
   "location": "Table 4, baseline, mdd_hi",
   "kind": "value",
-  "reported": "-0.46",
-  "computed": "-0.46",
-  "status": "reproduced_note",
-  "detail": "design inferred: the baseline max-drawdown interval is the robustness_analyze.py stream"
+  "reported": "-0.45",
+  "computed": "-0.45",
+  "status": "reproduced",
+  "detail": ""
  },
  {
   "id": "T4_cost0_coll_raw",
@@ -3745,12 +3862,75 @@
  },
  {
   "id": "Rb_scaled_three",
-  "location": "Sec. 5.7: under three of the four variants the scale control behaves like raw return",
+  "location": "Sec. 5.7: under three of the four variants the scale control's collapse, return and Sharpe stay close to raw return (every interval includes zero)",
   "kind": "text",
-  "reported": "3 variants with no SCALED-RAW difference (CI includes zero) on all four metrics",
-  "computed": false,
-  "status": "differs",
+  "reported": "cost0, long, gamma99: SCALED-RAW CIs for collapse, return and Sharpe include zero",
+  "computed": true,
+  "status": "reproduced",
   "detail": "intervals excluding zero: cost0: max_drawdown; long: none; lr1e4: collapsed, total_return, sharpe_ratio; gamma99: max_drawdown"
+ },
+ {
+  "id": "Rb_sc_cost0_dd",
+  "location": "Sec. 5.7: SCALED max drawdown deeper by 0.53 without costs (SCALED-RAW -0.53)",
+  "kind": "value",
+  "reported": "-0.53",
+  "computed": "-0.53",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Rb_sc_cost0_dd_lo",
+  "location": "Sec. 5.7: CI 0.18 to 0.88 (as SCALED-RAW: lower bound -0.88)",
+  "kind": "value",
+  "reported": "-0.88",
+  "computed": "-0.88",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Rb_sc_cost0_dd_hi",
+  "location": "Sec. 5.7: CI 0.18 to 0.88 (as SCALED-RAW: upper bound -0.18)",
+  "kind": "value",
+  "reported": "-0.18",
+  "computed": "-0.18",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Rb_sc_g99_dd",
+  "location": "Sec. 5.7: SCALED max drawdown deeper by 0.30 with gamma 0.99 (SCALED-RAW -0.30)",
+  "kind": "value",
+  "reported": "-0.30",
+  "computed": "-0.30",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Rb_sc_g99_dd_lo",
+  "location": "Sec. 5.7: CI 0.01 to 0.60 (as SCALED-RAW: lower bound -0.60)",
+  "kind": "value",
+  "reported": "-0.60",
+  "computed": "-0.60",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Rb_sc_g99_dd_hi",
+  "location": "Sec. 5.7: CI 0.01 to 0.60 (as SCALED-RAW: upper bound -0.01)",
+  "kind": "value",
+  "reported": "-0.01",
+  "computed": "-0.01",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Rb_sc_five",
+  "location": "Sec. 5.7: five of 16 scale-control intervals exclude zero",
+  "kind": "count",
+  "reported": "5",
+  "computed": 5,
+  "status": "reproduced",
+  "detail": ""
  },
  {
   "id": "Rb_16",
@@ -3862,12 +4042,30 @@
  },
  {
   "id": "Rb_shaped_vs_scale",
-  "location": "Sec. 5.7: shaping's effect on collapse does not depend on scale in any of five settings",
+  "location": "Sec. 5.7: shaping's effect on collapse does not depend on scale; every SHAPED-SCALED interval excludes zero",
   "kind": "text",
-  "reported": "SHAPED-SCALED collapse CI below zero in all five",
+  "reported": "SHAPED-SCALED collapse CI below zero in all five settings",
   "computed": true,
-  "status": "reproduced_note",
-  "detail": "design inferred: no research output; fresh asset-year bootstrap with default_rng(0)"
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Rb_svs_min",
+  "location": "Sec. 5.7: SHAPED collapses 13 ... points less often than SCALED (smallest gap)",
+  "kind": "value",
+  "reported": "13",
+  "computed": "13",
+  "status": "reproduced",
+  "detail": ""
+ },
+ {
+  "id": "Rb_svs_max",
+  "location": "Sec. 5.7: ... to 29 points less often (largest gap)",
+  "kind": "value",
+  "reported": "29",
+  "computed": "29",
+  "status": "reproduced",
+  "detail": ""
  },
  {
   "id": "Rb_year_cluster",

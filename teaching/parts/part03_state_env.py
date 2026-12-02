@@ -212,9 +212,10 @@ CELLS = [
     code(
         r'''
         exact = (env_check.max_d_state == 0).all() and (env_check.max_d_value == 0).all() and env_check.flags_agree.all()
-        reg.check_text("Q_env_exact", exact and env_check.max_d_reward.max() <= 1e-12,
-                       note="validated for RAW, SHAPED and DSR only; the original environment has no SCALED, MOM, DD "
-                            "or PBRS reward. Differences are exactly 0 for the CPU environment used in training")
+        reg.check_text("Q_env_exact", exact and env_check.max_d_reward.max() <= 1e-12
+                       and sorted(env_check.reward.unique()) == ["DSR", "RAW", "SHAPED"],
+                       detail="RAW, SHAPED and DSR, the rewards the original environment shares with the study; "
+                              "differences are exactly 0 for the CPU environment used in training")
         reg.check("M_kappa", E.KAPPA)
         reg.check_count("M_start_day", E.START)
         stop = env_check[(env_check.case == "EZA 2006-2010") & (env_check.policy == "alternate")]

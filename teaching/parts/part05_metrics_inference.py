@@ -179,7 +179,7 @@ CELLS = [
                               ref_b[ref_b.bench == "mom50"].total_return.values, atol=1e-12)
         reg.check_text("B_rule", rule_ok, detail="rule as coded (M10(t) > 0 -> buy, else sell) reproduces "
                                                  "benchmark_metrics.csv for all 87 asset-years")
-        reg.check_text("M_exposure_half", ag.max_share.max() <= 0.6,
+        reg.check_text("M_exposure_half", ag.max_share.max() < 2 / 3,
                        detail=f"largest share of the portfolio in the asset on any test day: {ag.max_share.max():.3f}")
         for k in ("bh50", "bh100", "mom50", "mom100"):
             reg.check(f"T2_{k}", bw[k].mean() * 100)

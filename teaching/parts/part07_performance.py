@@ -186,35 +186,40 @@ CELLS = [
         '''
     ),
     bi(
-        "### 只看有交易的代理人（設計推斷）\n\n"
-        "下一格用推斷的定義計算三個點估計。為了說明區間的量級，也以 `default_rng(0)` 做一次拔靴，"
-        "但這只是示範；稿件的區間來自不同、未記錄的亂數，因此登錄為無法驗證。",
-        "### Trading agents only (design inferred)\n\n"
-        "The next cell computes the three point estimates with the inferred definition. To show the size of the "
-        "intervals it also runs one bootstrap with `default_rng(0)`, but only as an illustration: the "
-        "manuscript's intervals come from a different, unrecorded random stream, so the register marks them as "
-        "not verifiable."
+        "### 只看有交易的代理人\n\n"
+        "定義寫在 `expansion/trading_only.py`：每個資產-年度與獎勵，對沒有崩潰的種子取平均；"
+        "兩個獎勵在雙方都有交易種子的資產-年度上配對；區間是對資產-年度的 5,000 次拔靴，"
+        "亂數為 `default_rng(20261204)`，依 DSR、DD、SHAPED 的順序抽。下一格照同樣順序重播這條亂數串流，"
+        "再和該程式寫出的 `trading_only.csv` 比對。這是選擇過的樣本（只留下有交易的代理人），所以只是補充檢查。",
+        "### Trading agents only\n\n"
+        "The definition is in `expansion/trading_only.py`: for each asset-year and reward, average over the seeds "
+        "that did not collapse; pair two rewards over the asset-years in which both have a trading seed; the "
+        "interval is a 5,000-draw bootstrap over asset-years with `default_rng(20261204)`, drawn in the order DSR, "
+        "DD, SHAPED. The next cell replays that random stream in the same order and compares the result with the "
+        "`trading_only.csv` the script writes. This is a selected sample (only agents that traded), so it is a "
+        "supplementary check only."
     ),
     code(
         r'''
         wt = trading.groupby(["fold", "mode"])[["sharpe_ratio", "total_return"]].mean()
-        rng_demo = np.random.default_rng(0)
+        rng_tr = np.random.default_rng(20261204)
         tr_rows = {}
         for key, m, c, sc in [("dsr", "differential_sharpe", "sharpe_ratio", 1), ("dd", "drawdown_only", "sharpe_ratio", 1),
                               ("shaped", "momentum_shaped", "total_return", 100)]:
             w_ = wt[c].unstack()
             d = ((w_[m] - w_["raw_return"]) * sc).dropna()
-            b = d.values[rng_demo.integers(0, len(d), (5000, len(d)))].mean(1)
-            tr_rows[key] = dict(n_asset_years=len(d), mean=d.mean(), demo_lo=np.percentile(b, 2.5), demo_hi=np.percentile(b, 97.5))
+            b = d.values[rng_tr.integers(0, len(d), (5000, len(d)))].mean(1)
+            tr_rows[key] = dict(n_asset_years=len(d), mean=d.mean(), lo=np.percentile(b, 2.5), hi=np.percentile(b, 97.5))
         tr_rows = pd.DataFrame(tr_rows).T
-        print(tr_rows.round(2))
-        NOTE_TR = ("design inferred: per asset-year mean over non-collapsed seeds, paired over asset-years where both "
-                   "rewards have a trading seed; no script in the repository")
-        MISSING_TR = "the script and random seed behind the trading-only intervals are not in the repository"
+        ref_tr = pd.read_csv(EXP / "results" / "analysis" / "trading_only.csv").set_index("key")
+        print(tr_rows.round(3))
+        gap_tr = np.abs(tr_rows[["mean", "lo", "hi"]].values.astype(float)
+                        - ref_tr.loc[tr_rows.index, ["mean_diff", "ci_lo", "ci_hi"]].values).max()
+        print("max |notebook - trading_only.csv|:", gap_tr)
         for key in ("dsr", "dd", "shaped"):
-            reg.check(f"P_tr_{key}", tr_rows.loc[key, "mean"], note=NOTE_TR)
-            reg.not_verifiable(f"P_tr_{key}_lo", MISSING_TR)
-            reg.not_verifiable(f"P_tr_{key}_hi", MISSING_TR)
+            reg.check(f"P_tr_{key}", tr_rows.loc[key, "mean"])
+            reg.check(f"P_tr_{key}_lo", tr_rows.loc[key, "lo"])
+            reg.check(f"P_tr_{key}_hi", tr_rows.loc[key, "hi"])
         '''
     ),
     # ------------------------------------------------------------------ K4

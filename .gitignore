@@ -10,3 +10,6 @@ expansion/data/*_2004-01-02_2026-06-23.csv
 expansion/data/features_cache.pkl
 expansion/data/clean_close_panel.pkl
 expansion/results/batch_*.pkl
+
+# raw TWSE responses cached by expansion/data_audit_twse.py (the derived CSVs are committed)
+expansion/data/twse_cache/

@@ -81,6 +81,9 @@ CELLS = [
         reg.check("C_shaped_diff", r_sh.mean_diff * 100)
         reg.check("C_shaped_lo", r_sh.lo * 100); reg.check("C_shaped_hi", r_sh.hi * 100)
         reg.check_text("C_shaped_holm", r_sh.p_holm < 0.001, detail=f"Holm p = {r_sh.p_holm:.2e}")
+        shaped_agents = ag[ag["mode"] == "momentum_shaped"]
+        reg.check_count("K_shaped_coll_n", int(shaped_agents.collapsed.sum()))
+        reg.check_count("K_shaped_n", len(shaped_agents))
         reg.check_text("Dc_fifth", t1v("raw_return", "collapsed")[0] > 20)
         reg.check_text("Fg2_caption", len(ag) == 6090 and len(folds) == 87)
 

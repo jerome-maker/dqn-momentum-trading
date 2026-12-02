@@ -259,10 +259,11 @@ CELLS = [
         print(hp_tab)
         # the floor: the code multiplies while eps > 0.01, so the last value lies just below 0.01
         n_dec = int(np.ceil(np.log(0.01) / np.log(0.998)))
-        print(f"epsilon after {n_dec} gradient steps: {0.998 ** n_dec:.6f} (code); Algorithm 1 writes max(0.01, 0.998 eps)")
-        reg.check_text("Q_hparams", hp_tab["same"].all(),
-                       note=f"epsilon floor: the code stops decaying once eps <= 0.01, ending at {0.998 ** n_dec:.5f}, "
-                            "not exactly 0.01 as max(0.01, .) in Algorithm 1; immaterial")
+        print(f"epsilon after {n_dec} gradient steps: {0.998 ** n_dec:.6f} -- just below 0.01, as Sec. 4.3 says")
+        step_src = inspect.getsource(E.BatchedAgents)
+        reg.check_text("Q_hparams", hp_tab["same"].all() and "if self.eps > self.eps_min:" in step_src
+                       and 0.0099 < 0.998 ** n_dec < 0.01,
+                       detail=f"decay applied while eps > 0.01; final eps {0.998 ** n_dec:.5f}")
         '''
     ),
     bi(
